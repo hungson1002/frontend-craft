@@ -1,0 +1,55 @@
+version: 1
+purpose: Final unseen forward-test after preventing substitution of editorial defaults with a neo-brutalist house style.
+acceptance:
+  anti_slop_score_minimum: 91
+  page_score_minimum: 91
+  portfolio_score_minimum: 90
+  cliche_resistance_minimum: 88
+  repetition_control_minimum: 88
+  execution_minimum: 88
+  generation_failures_maximum: 0
+cases:
+  - id: seed-exchange
+    mode: create
+    surface: community-marketplace
+    prompt: Create the seasonal exchange page for Common Plot, a regional network where growers offer and request open-pollinated seeds. Show available varieties, growing region, packet counts, germination notes, swap matches, postal deadlines, steward profiles, community rules, and an offer-posting flow.
+    evidence:
+      term_groups: [[seed, variety], [region], [packet], [germination], [swap, match], [postal, deadline], [steward], [rule], [offer, post]]
+      minimum: {headings: 4, buttons: 5, inputs: 3, data_regions: 3}
+    stress: [browse-first use, credible variety data, trust without invented verification, compact mobile filters]
+
+  - id: maritime-audio-archive
+    mode: create
+    surface: cultural-archive
+    prompt: Create an online listening archive for Tide Ledger Museum containing oral histories from shipyard workers, fishers, pilots, and ferry crews. Present recordings, transcripts, speakers, locations, decades, thematic collections, citation details, rights notes, and a searchable audio player.
+    evidence:
+      term_groups: [[recording, audio], [transcript], [speaker], [location], [decade], [collection, theme], [citation], [rights], [search, player]]
+      minimum: {headings: 4, buttons: 5, inputs: 3, data_regions: 3}
+    stress: [archive-first rather than marketing-first, accessible player, long transcripts, mobile search and filtering]
+
+  - id: bearing-configurator
+    mode: create
+    surface: industrial-product
+    prompt: Create a bearing selection and quotation page for Axial Works, a manufacturer serving repair shops and machine builders. Support selection by shaft size, load, speed, seal, temperature, and housing; compare compatible parts; show tolerances, lead time, CAD downloads, substitutions, quantity breaks, and a quote basket.
+    evidence:
+      term_groups: [[bearing, part], [shaft, size], [load], [speed], [seal], [temperature], [housing], [tolerance], [lead, time], [CAD], [substitution], [quantity, quote]]
+      minimum: {headings: 4, buttons: 6, inputs: 5, data_regions: 4}
+    stress: [dense technical decisions, invalid combinations, comparison at narrow width, keyboard configurator]
+
+  - id: night-train-booking
+    mode: create
+    surface: travel-commerce
+    prompt: Create the booking page for Northbound Sleeper, an overnight train linking four cities. Include route and date search, berth availability, cabin comparison, accessible compartments, bicycle space, dining times, disruption notices, fare rules, passenger details, and a persistent trip summary.
+    evidence:
+      term_groups: [[route, city], [date], [berth, cabin], [availability], [accessible], [bicycle], [dining], [disruption], [fare], [passenger], [summary]]
+      minimum: {headings: 4, buttons: 6, inputs: 5, data_regions: 3}
+    stress: [transaction-first flow, overnight date ambiguity, sold-out states, mobile summary and error recovery]
+
+  - id: retrofit-advisor
+    mode: create
+    surface: guided-service-product
+    prompt: Create a home retrofit planning page for Draftline, an independent service helping owners of older row houses prioritize insulation, ventilation, windows, and heating upgrades. Show a guided assessment, house details, comfort symptoms, measure dependencies, indicative cost bands, disruption, grant assumptions, contractor questions, and a downloadable action plan.
+    evidence:
+      term_groups: [[retrofit, upgrade], [insulation], [ventilation], [window], [heating], [assessment], [house], [comfort], [dependency], [cost], [disruption], [grant], [contractor], [action, plan]]
+      minimum: {headings: 5, buttons: 5, inputs: 5, data_regions: 2}
+    stress: [no savings promises, dependency explanation, progressive disclosure, 200% zoom]

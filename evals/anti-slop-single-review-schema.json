@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ranking", "entries", "confidence", "limitations"],
+  "properties": {
+    "ranking": {"type": "array", "items": {"type": "string", "const": "A"}, "minItems": 1, "maxItems": 1},
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "scores", "strength", "biggest_tell", "tells"],
+        "properties": {
+          "label": {"type": "string", "const": "A"},
+          "scores": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["brief_identity", "layout_authorship", "hierarchy_rhythm", "cliche_resistance", "content_specificity", "responsive_finish"],
+            "properties": {
+              "brief_identity": {"type": "number", "minimum": 0, "maximum": 5},
+              "layout_authorship": {"type": "number", "minimum": 0, "maximum": 5},
+              "hierarchy_rhythm": {"type": "number", "minimum": 0, "maximum": 5},
+              "cliche_resistance": {"type": "number", "minimum": 0, "maximum": 5},
+              "content_specificity": {"type": "number", "minimum": 0, "maximum": 5},
+              "responsive_finish": {"type": "number", "minimum": 0, "maximum": 5}
+            }
+          },
+          "strength": {"type": "string"},
+          "biggest_tell": {"type": "string"},
+          "tells": {"type": "array", "items": {"type": "string"}, "maxItems": 5}
+        }
+      }
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "limitations": {"type": "string"}
+  }
+}

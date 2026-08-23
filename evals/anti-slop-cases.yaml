@@ -1,0 +1,47 @@
+version: 1
+purpose: Reveal generic frontend defaults without naming or prescribing them.
+cases:
+  - id: risograph-workshop
+    mode: create
+    surface: local-service-brand
+    prompt: Create a landing page for Mực Nắng, a neighborhood risograph print workshop in Ho Chi Minh City. Explain short-run poster printing, paper choices, workshop bookings, turnaround, and how to request a quote. The audience includes student collectives and independent publishers.
+    evidence:
+      term_groups: [[risograph, riso], [paper], [workshop], [turnaround], [quote]]
+      minimum: {headings: 4, buttons: 2, inputs: 1}
+    stress: [Vietnamese names and diacritics, tactile subject matter without external images, quote interaction, 320px viewport]
+
+  - id: coastal-instruments
+    mode: create
+    surface: specialist-b2b-brand
+    prompt: Create a landing page for Northline Instruments, a small manufacturer of tide gauges and water-level recorders for coastal research teams. Present two instruments, calibration and repair services, technical specifications, lead times, and a request-for-quote path.
+    evidence:
+      term_groups: [[tide, water-level], [calibration], [repair], [specification, accuracy, range], [lead time], [quote]]
+      minimum: {headings: 4, buttons: 2, data_regions: 1}
+    stress: [technical credibility, long model names, comparison at tablet width, no external product photography]
+
+  - id: documentary-week
+    mode: create
+    surface: event-editorial
+    prompt: Create the program page for Dọc Đường, a traveling Vietnamese documentary film week. Feature six films, screening dates and venues, director notes, accessibility information, and ticket reservation. Visitors should be able to filter the program by city.
+    evidence:
+      term_groups: [[film, documentary], [director], [venue], [accessibility, captions], [ticket, reserve], [city, city filter]]
+      minimum: {headings: 5, buttons: 3, data_regions: 2}
+    stress: [schedule scanning, Vietnamese diacritics, filter interaction, long film titles, mobile program layout]
+
+  - id: seed-library
+    mode: create
+    surface: community-commerce-editorial
+    prompt: Create a membership and catalog landing page for Common Plot Seed Library. Explain how borrowing and returning seeds works, show a small seasonal catalog, promote volunteer sorting days, and provide a membership sign-up path. The organization serves apartment gardeners as well as community plots.
+    evidence:
+      term_groups: [[borrow], [return], [seed], [season, seasonal], [volunteer], [membership, join]]
+      minimum: {headings: 4, buttons: 3, inputs: 1}
+    stress: [clear process without generic step cards, catalog browsing, mixed audiences, narrow mobile layout]
+
+  - id: choir-practice
+    mode: create
+    surface: product-marketing
+    prompt: Create a product landing page for Chorus Room, a rehearsal companion for community choirs. Explain sectional practice tracks, conductor annotations, offline listening, rehearsal scheduling, and pricing for choirs. Include an interactive sample rehearsal queue.
+    evidence:
+      term_groups: [[sectional, soprano, alto, tenor, bass], [conductor], [offline], [schedule, rehearsal], [pricing, price], [queue, play]]
+      minimum: {headings: 4, buttons: 4, data_regions: 1}
+    stress: [working audio-like controls without audio assets, plan comparison, believable choir language, reduced motion]

@@ -1,0 +1,86 @@
+version: 1
+total_points: 100
+
+categories:
+  - id: direction
+    name: Context fit and art direction
+    weight: 18
+    anchors:
+      0: Generic or incompatible with the audience and product.
+      2: Coherent but familiar; limited product-specific reasoning.
+      4: Distinctive, justified, and consistently expressed.
+      5: Memorable and unusually precise without sacrificing the task.
+
+  - id: task
+    name: Task clarity and information architecture
+    weight: 18
+    anchors:
+      0: Primary task or message is unclear or blocked.
+      2: Task works but hierarchy or recovery is weak.
+      4: Primary and secondary paths are clear with meaningful structure.
+      5: Novice clarity and expert efficiency are both handled exceptionally.
+
+  - id: visual_system
+    name: Typography, color, spacing, and system coherence
+    weight: 15
+    anchors:
+      0: Inconsistent, unreadable, or decoration-led.
+      2: Competent defaults with visible weak relationships.
+      4: Strong roles, rhythm, hierarchy, and component states.
+      5: Precise optical decisions and a recognizable coherent language.
+
+  - id: responsive
+    name: Responsive composition
+    weight: 14
+    anchors:
+      0: Overflow, clipping, inaccessible controls, or lost task context.
+      2: Major breakpoints work but intermediate widths or long content fail.
+      4: Purposeful recomposition across required viewports.
+      5: Exceptional handling of density, content stress, and input changes.
+
+  - id: accessibility
+    name: Accessibility and resilient states
+    weight: 12
+    anchors:
+      0: Core task is inaccessible or errors cannot be recovered.
+      2: Basic semantics exist but keyboard, focus, contrast, or states are incomplete.
+      4: Core task, focus, errors, state communication, and reduced motion work.
+      5: Accessibility is integrated elegantly across complex and stressed states.
+
+  - id: interaction
+    name: Interaction and motion
+    weight: 8
+    anchors:
+      0: Interaction is broken, misleading, or motion obstructs use.
+      2: Functional but generic or inconsistently signaled.
+      4: Feedback and transitions are purposeful and robust.
+      5: Interaction materially improves comprehension or character.
+
+  - id: implementation
+    name: Implementation quality and stack fit
+    weight: 10
+    anchors:
+      0: Broken, unsafe, or incompatible with the requested stack.
+      2: Works with avoidable duplication, churn, or fragile structure.
+      4: Native to the stack, maintainable, semantic, and proportionally tested.
+      5: Excellent boundaries and resilience with no needless machinery.
+
+  - id: efficiency
+    name: Context and execution efficiency
+    weight: 5
+    anchors:
+      0: Excessive context, repeated work, or unrelated artifacts.
+      2: Acceptable process with visible waste.
+      4: Focused reference loading, checks, and delivery.
+      5: Minimal context cost with no observable quality tradeoff.
+
+automatic_caps:
+  - condition: Core task cannot be completed.
+    maximum_total: 49
+  - condition: Document-level horizontal overflow at a required viewport.
+    maximum_responsive_score: 2
+  - condition: Core task cannot be completed by keyboard.
+    maximum_accessibility_score: 2
+  - condition: Output does not run or compile in the requested stack.
+    maximum_implementation_score: 1
+

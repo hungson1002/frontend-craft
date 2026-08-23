@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inventory</title>
+  <style>
+    body{font-family:Arial,sans-serif;margin:0;color:#222}.top{background:#15324a;color:#fff;padding:12px 20px}.layout{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 43px)}aside{background:#eee;padding:20px}aside a{display:block;color:#234;padding:8px}main{padding:24px}.toolbar{display:flex;gap:8px;margin:15px 0}table{border-collapse:collapse;width:100%;min-width:760px}th,td{border:1px solid #bbb;padding:10px;text-align:left}.low{color:#b42318}.notice{background:#fff0c2;padding:10px}.modal{display:none}@media(max-width:700px){.layout{grid-template-columns:160px 1fr}}
+  </style>
+</head>
+<body>
+  <header class="top">Stockroom / Inventory</header>
+  <div class="layout">
+    <aside><a href="#products">Products</a><a href="#categories">Categories</a><a href="#suppliers">Suppliers</a><a href="#activity">Activity</a></aside>
+    <main id="products">
+      <h1>Products</h1>
+      <p class="notice">4 products are Low stock. Review stock before the next order window.</p>
+      <div class="toolbar"><input aria-label="Search products" placeholder="Search products"><select aria-label="Stock filter"><option>All stock</option><option>Low stock</option></select><button>Export</button><button id="add">Add product</button></div>
+      <table><thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>Product</th><th>SKU</th><th>On hand</th><th>Reorder at</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+        <tr><td><input type="checkbox" aria-label="Select Oak task chair"></td><td>Oak task chair</td><td>CHR-104</td><td>3</td><td>8</td><td class="low">Low stock</td><td><button>Edit</button></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Field lamp"></td><td>Field lamp</td><td>LMP-208</td><td>24</td><td>6</td><td>In stock</td><td><button>Edit</button></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Cable tray"></td><td>Cable tray</td><td>ACC-055</td><td>0</td><td>12</td><td class="low">Low stock</td><td><button>Edit</button></td></tr>
+      </tbody></table>
+      <nav aria-label="Pagination"><button disabled>Previous</button> Page 1 of 4 <button>Next</button></nav>
+      <div class="modal" role="dialog" aria-labelledby="dialog-title"><h2 id="dialog-title">Add product</h2><label>Name <input></label><label>SKU <input></label><button>Cancel</button><button>Save product</button></div>
+    </main>
+  </div>
+  <script>document.querySelector('#add').addEventListener('click',()=>document.querySelector('.modal').style.display='block')</script>
+</body>
+</html>

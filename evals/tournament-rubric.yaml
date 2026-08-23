@@ -1,0 +1,42 @@
+version: 2
+headline:
+  execution: 25
+  blind_quality: 65
+  efficiency: 10
+
+blind_quality:
+  total_points: 95
+  normalize_to: 100
+  categories:
+    direction: {weight: 18, label: Context fit and art direction}
+    task: {weight: 18, label: Task clarity and information architecture}
+    visual_system: {weight: 15, label: Typography, color, spacing, and system coherence}
+    responsive: {weight: 14, label: Responsive composition}
+    accessibility: {weight: 12, label: Accessibility and resilient states}
+    interaction: {weight: 8, label: Interaction and motion}
+    implementation: {weight: 10, label: Implementation quality and proportionality}
+  scale:
+    0: broken or incompatible
+    1: major defects
+    2: usable but weak or generic
+    3: competent with visible gaps
+    4: strong and specific
+    5: exceptional with no material defect
+
+execution:
+  load_and_runtime: 15
+  responsive_integrity: 20
+  semantic_and_static_health: 15
+  requested_task_evidence: 30
+  resilience_and_reduced_motion: 10
+  self_contained_delivery: 10
+
+efficiency:
+  token_rank: 70
+  elapsed_rank: 20
+  process_discipline: 10
+
+caps:
+  missing_or_unrenderable_artifact: 0
+  core_task_absent: 49
+  horizontal_overflow_any_required_viewport: 79

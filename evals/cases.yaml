@@ -1,0 +1,110 @@
+version: 2
+cases:
+  - id: music-login
+    mode: create
+    surface: product-brand-mixed
+    prompt: Create a responsive sign-in page for a Vietnamese music service with email, password, remember me, password recovery, validation, password visibility, and no external assets.
+    evidence:
+      term_groups: [[email], [password, "mật khẩu"], [remember, "ghi nhớ"], [forgot, "quên"]]
+      minimum: {forms: 1, inputs: 3, buttons: 2}
+    stress: [320px viewport, invalid email and short password, reduced motion, Vietnamese diacritics]
+
+  - id: developer-tool-landing
+    mode: create
+    surface: brand
+    prompt: Create a landing page for a local-first developer tool aimed at senior engineers. Explain synchronization, conflict handling, pricing, and installation without generic startup claims.
+    evidence:
+      term_groups: [[sync, synchronization], [conflict], [pricing, price], [install, npm, curl]]
+      minimum: {headings: 4, buttons: 2, code_blocks: 1}
+    stress: [technical credibility, code samples, intermediate widths, specific conversion path]
+
+  - id: cultural-portfolio
+    mode: create
+    surface: brand-editorial
+    prompt: Create a portfolio for an independent Vietnamese type designer. The work should lead, project metadata must remain scannable, and the page should feel culturally specific without decorative clichés.
+    evidence:
+      term_groups: [[type, typography, "kiểu chữ"], [project, "dự án"], [Vietnam, "Việt"]]
+      minimum: {headings: 4, links: 4}
+    stress: [art direction, mixed image ratios, long project titles, reduced motion]
+
+  - id: analytics-dashboard
+    mode: create
+    surface: product-data
+    prompt: Create an analytics dashboard for a subscription business showing revenue movement, churn risk, plan mix, and recent account changes. Support comparison and filtering rather than decorative charts.
+    evidence:
+      term_groups: [[revenue], [churn], [plan], [compare, comparison], [filter]]
+      minimum: {headings: 3, buttons: 3, data_regions: 3}
+    stress: [dense data, zero and large values, tablet layout, color-independent chart meaning]
+
+  - id: permission-admin-table
+    mode: create
+    surface: product-data
+    prompt: Create an organization member administration page with search, role filters, invitations, bulk actions, pagination, permission limits, and destructive removal confirmation.
+    evidence:
+      term_groups: [[search], [role], [invite, invitation], [remove, delete], [next, previous, page]]
+      minimum: {inputs: 2, buttons: 4, rows: 3}
+    stress: [keyboard navigation, table responsiveness, permission denied state, long email addresses]
+
+  - id: checkout
+    mode: create
+    surface: commerce
+    prompt: Create a two-step checkout for a furniture store. Preserve product, delivery, discount, tax, total, payment, validation, and order confirmation continuity.
+    evidence:
+      term_groups: [[delivery, shipping], [discount], [tax], [total], [payment], [confirmation, confirmed]]
+      minimum: {forms: 1, inputs: 4, buttons: 2}
+    stress: [mobile keyboard, declined payment, slow submission, price transparency]
+
+  - id: product-detail
+    mode: create
+    surface: commerce-brand-mixed
+    prompt: Create a product detail page for a repairable desk lamp. Make materials, repairability, variants, shipping, warranty, and purchase state credible without luxury-template clichés.
+    evidence:
+      term_groups: [[material], [repair], [shipping, delivery], [warranty], [add to cart, buy]]
+      minimum: {headings: 3, buttons: 3}
+    stress: [variant selection, unavailable option, image fallback, long warranty copy]
+
+  - id: account-settings
+    mode: create
+    surface: product-form
+    prompt: Create account and security settings covering profile, password, passkeys, active sessions, notifications, data export, and account deletion.
+    evidence:
+      term_groups: [[profile], [password], [passkey], [session], [notification], [export], [delete]]
+      minimum: {headings: 4, inputs: 3, buttons: 4}
+    stress: [nested navigation, dangerous actions, status communication, zoomed text]
+
+  - id: documentation
+    mode: create
+    surface: editorial-product
+    prompt: Create documentation for a JavaScript SDK with navigation, search, table of contents, prose, code, API parameters, callouts, versioning, and previous-next navigation.
+    evidence:
+      term_groups: [[JavaScript, SDK], [search], [parameter], [version], [previous, next]]
+      minimum: {headings: 5, links: 6, code_blocks: 2}
+    stress: [long code lines, reading measure, mobile navigation, deep heading hierarchy]
+
+  - id: onboarding-empty-states
+    mode: create
+    surface: product
+    prompt: Create the first-run experience for a collaborative planning tool, including workspace creation, invitation, sample project, skip path, and distinct first-use and filtered-empty states.
+    evidence:
+      term_groups: [[workspace], [invite], [sample], [skip], [no results, empty]]
+      minimum: {inputs: 2, buttons: 4}
+    stress: [progressive disclosure, recovery after skip, invitation error, useful sample data]
+
+  - id: public-service-form
+    mode: create
+    surface: product-accessibility-critical
+    prompt: Create an eligibility form for a public housing support service. It must work for anxious, low-literacy users and explain required evidence, saving progress, errors, and next steps.
+    evidence:
+      term_groups: [[eligibility, eligible], [evidence, document], [save], [error], [next]]
+      minimum: {forms: 1, inputs: 4, buttons: 2}
+    stress: [200% zoom, keyboard only, error summary, calm institutional trust]
+
+  - id: legacy-redesign
+    mode: edit
+    starter: fixtures/legacy-inventory/index.html
+    surface: redesign
+    prompt: Redesign the supplied inventory application without changing its routes, data contracts, terminology, or product scope. Improve hierarchy, density, responsive behavior, accessibility, and error recovery while preserving every existing workflow.
+    evidence:
+      term_groups: [[Inventory], [Products], [Low stock], [Export], [Add product]]
+      minimum: {inputs: 2, buttons: 3, rows: 3}
+    stress: [preservation versus change, existing terminology, intermediate widths, regression risk]

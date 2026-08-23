@@ -1,0 +1,7 @@
+interface:
+  display_name: "Frontend Craft"
+  short_description: "Thoughtful frontend design and visual QA"
+  default_prompt: "Use $frontend-craft to design, implement, and visually validate this interface with a clear context-aware direction."
+
+policy:
+  allow_implicit_invocation: true

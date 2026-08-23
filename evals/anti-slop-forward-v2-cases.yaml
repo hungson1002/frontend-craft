@@ -1,0 +1,55 @@
+version: 1
+purpose: Second unseen forward-test after replacing style comparison with content-derived page architecture.
+acceptance:
+  anti_slop_score_minimum: 91
+  page_score_minimum: 91
+  portfolio_score_minimum: 90
+  cliche_resistance_minimum: 88
+  repetition_control_minimum: 88
+  execution_minimum: 88
+  generation_failures_maximum: 0
+cases:
+  - id: river-ferry-service
+    mode: create
+    surface: public-service-product
+    prompt: Create the passenger information page for Crosscurrent, a regional river-ferry service connecting small towns and two islands. Show today's departures, vehicle limits, fares, weather-related changes, accessibility, terminal guidance, and a journey lookup.
+    evidence:
+      term_groups: [[departure], [vehicle], [fare], [weather], [accessibility], [terminal], [journey, lookup]]
+      minimum: {headings: 4, buttons: 3, inputs: 2, data_regions: 1}
+    stress: [time-critical scanning, disrupted sailing, keyboard lookup, mobile terminal information]
+
+  - id: signed-theatre-season
+    mode: create
+    surface: cultural-event
+    prompt: Create the season page for Handlight Theatre, a company producing performances led by Deaf and hearing artists. Present four productions, signed and captioned performance dates, artist notes, venue access, school matinees, and ticket booking.
+    evidence:
+      term_groups: [[production, performance], [signed, sign language], [caption], [artist], [access, venue], [school, matinee], [ticket, book]]
+      minimum: {headings: 5, buttons: 4, data_regions: 2}
+    stress: [access information must lead rather than appear as a footnote, program filtering, long production titles, mobile booking]
+
+  - id: soil-testing-lab
+    mode: create
+    surface: specialist-service
+    prompt: Create a service page for Groundtruth Lab, an independent soil-testing laboratory serving small farms and landscape contractors. Explain sample collection, available panels, turnaround, result interpretation, seasonal capacity, and an order-submission flow.
+    evidence:
+      term_groups: [[soil], [sample], [panel, test], [turnaround], [interpretation, result], [capacity, season], [order, submit]]
+      minimum: {headings: 4, buttons: 3, inputs: 3, data_regions: 1}
+    stress: [plain-language science, panel comparison, credible limits without invented accreditation, narrow screens]
+
+  - id: medication-companion
+    mode: create
+    surface: consumer-health-product
+    prompt: Create a product landing page for Steady, a medication companion for older adults and family caregivers. Explain reminders, dose confirmation, missed-dose guidance, shared schedules, privacy, pharmacy list import, and family pricing. Include an interactive daily schedule.
+    evidence:
+      term_groups: [[reminder], [dose], [missed], [caregiver, family], [privacy], [pharmacy, import], [pricing], [schedule]]
+      minimum: {headings: 4, buttons: 4, data_regions: 1}
+    stress: [large readable controls, no medical claims, error recovery, keyboard interaction, 200% zoom]
+
+  - id: used-music-market
+    mode: create
+    surface: marketplace-commerce
+    prompt: Create a marketplace landing and browse page for Second Take, a service for buying and selling used music equipment locally. Show current listings, condition grading, seller checks, pickup safety, price offers, saved searches, and a listing flow.
+    evidence:
+      term_groups: [[listing], [condition], [seller], [pickup, safety], [offer, price], [saved search], [sell, list item]]
+      minimum: {headings: 4, buttons: 5, inputs: 3, data_regions: 3}
+    stress: [browse-first experience, believable item data, filtering and save interaction, mobile listing cards]
