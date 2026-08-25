@@ -49,28 +49,28 @@ const projects = [
     discipline: "Product storytelling",
     sector: "Luxury audio",
     src: "/showcase/serein.png",
-    href: "https://github.com/hungson1002/frontend-craft/tree/main/examples/01-serein-audio",
+    href: "https://frontend-craft-serein.vercel.app",
   },
   {
     title: "Artifact Archive",
     discipline: "Interactive archive",
     sector: "Digital museum",
     src: "/showcase/archive.png",
-    href: "https://github.com/hungson1002/frontend-craft/tree/main/examples/02-museum-obsolete-tech",
+    href: "https://frontend-craft-archive.vercel.app",
   },
   {
     title: "Kinesis Lab",
     discipline: "Product interaction",
     sector: "Mechanical hardware",
     src: "/showcase/kinesis.png",
-    href: "https://github.com/hungson1002/frontend-craft/tree/main/examples/03-kinesis-lab",
+    href: "https://frontend-craft-kinesis.vercel.app",
   },
   {
     title: "Nord / Island",
     discipline: "Editorial portfolio",
     sector: "Architecture",
     src: "/showcase/nord-island.png",
-    href: "https://github.com/hungson1002/frontend-craft/tree/main/examples/04-studio-nord-island",
+    href: "https://frontend-craft-nord-island.vercel.app",
   },
 ];
 
