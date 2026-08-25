@@ -56,14 +56,14 @@ const projects = [
     discipline: "Interactive archive",
     sector: "Digital museum",
     src: "/showcase/archive.png",
-    href: "https://github.com/hungson1002/frontend-craft/tree/main/examples/02-daybreak-coffee",
+    href: "https://github.com/hungson1002/frontend-craft/tree/main/examples/02-museum-obsolete-tech",
   },
   {
     title: "Kinesis Lab",
     discipline: "Product interaction",
     sector: "Mechanical hardware",
     src: "/showcase/kinesis.png",
-    href: "https://github.com/hungson1002/frontend-craft/tree/main/examples/03-tidehouse",
+    href: "https://github.com/hungson1002/frontend-craft/tree/main/examples/03-kinesis-lab",
   },
   {
     title: "Nord / Island",
