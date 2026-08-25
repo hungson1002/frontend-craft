@@ -1,3 +1,7 @@
 # Benchmark and test infrastructure is auxiliary to the distributed skill.
 evals/** linguist-detectable=false
 tests/** linguist-detectable=false
+
+# Showcase applications are supporting material, not the distributed skill core.
+examples/** linguist-vendored=true
+website/** linguist-vendored=true
