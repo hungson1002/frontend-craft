@@ -4,3 +4,7 @@ __pycache__/
 Thumbs.db
 reports/
 benchmark-runs/
+evals/results/
+website/node_modules/
+website/.next/
+website/out/

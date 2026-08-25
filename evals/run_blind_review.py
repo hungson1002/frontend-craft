@@ -51,7 +51,7 @@ Stress conditions: {'; '.join(case.get('stress', []))}.
 
 Each candidate has a desktop and mobile full-page screenshot in `screens/` and source in `pages/<label>/index.html`. Begin with the renders, then inspect source only for semantics, state behavior, and implementation evidence that screenshots cannot show. Candidate identity, token cost, and generation process are intentionally hidden. Do not guess them.
 
-Score each category from 0 to 5 using the same absolute bar: 0 broken/incompatible, 1 major defects, 2 usable but weak or generic, 3 competent with visible gaps, 4 strong and specific, 5 exceptional with no material defect. Weighted categories are: {weights}; the subtotal is 95 and is normalized later. Give every label exactly once in `entries` and `ranking`. Ranking must be best to worst with no omissions. Do not force score separation when quality is close, but still provide a complete tie-broken ranking. Judge prompt fit and usable frontend quality, not your favorite aesthetic. Base claims on visible or source evidence and name the largest defect for every candidate. Return only the required JSON."""
+Score each category from 0 to 5 using the same absolute bar: 0 broken/incompatible, 1 major defects, 2 usable but weak or generic, 3 competent with visible gaps, 4 strong and specific, 5 exceptional with no material defect. Weighted categories are: {weights}; the subtotal is 95 and is normalized later. For stateful data controls, verify that dependent values, records, sample windows, chart domains/axes, and status copy change coherently rather than trusting selection styling or toast feedback. Give every supplied label exactly once in `entries` and exactly once in `ranking`; when there is only one candidate, both arrays contain one item. Ranking must be best to worst with no omissions or duplicates. Do not force score separation when quality is close, but still provide a complete tie-broken ranking. Judge prompt fit and usable frontend quality, not your favorite aesthetic. Base claims on visible or source evidence and name the largest defect for every candidate. Return only the required JSON."""
 
 
 def extract_usage(stdout: str) -> dict[str, int]:
@@ -67,6 +67,11 @@ def extract_usage(stdout: str) -> dict[str, int]:
     if last and "total_tokens" not in last:
         last["total_tokens"] = last.get("input_tokens", 0) + last.get("output_tokens", 0)
     return last
+
+
+def cases_file_from_manifest(manifest: dict[str, Any]) -> Path:
+    configured = Path(manifest.get("cases_file", ROOT / "evals" / "cases.yaml"))
+    return configured if configured.is_absolute() else (ROOT / configured).resolve()
 
 
 def prepare_review(run_root: Path, case_id: str, repetition: int, reviewer: int, labels: list[str]) -> Path:
@@ -138,7 +143,8 @@ def main() -> None:
     run_root = args.run_dir.resolve()
     manifest = json.loads((run_root / "manifest.json").read_text(encoding="utf-8"))
     answer_key = json.loads((run_root / "reports" / "answer-key.json").read_text(encoding="utf-8"))
-    case_data = yaml.safe_load((ROOT / "evals" / "cases.yaml").read_text(encoding="utf-8"))["cases"]
+    cases_file = cases_file_from_manifest(manifest)
+    case_data = yaml.safe_load(cases_file.read_text(encoding="utf-8"))["cases"]
     requested = args.cases.split(",") if args.cases else manifest["case_ids"]
     cases = [case for case in case_data if case["id"] in requested]
     jobs: list[tuple[dict[str, Any], int, int, list[str]]] = []

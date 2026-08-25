@@ -172,7 +172,13 @@ def score_evidence(case: dict[str, Any], page: dict[str, Any]) -> tuple[float, d
 
 def automated_score(case: dict[str, Any], static: dict[str, int], page: dict[str, Any], viewports: list[dict[str, Any]], invalid: dict[str, Any], exceptions: int, reduced_animations: int) -> tuple[float, dict[str, Any]]:
     load = 15 if page.get("title") and page.get("text") and exceptions == 0 else (8 if page.get("text") else 0)
-    responsive = 4 * sum(not item["overflow"]["horizontalOverflow"] and item["page"]["counts"]["offscreen_focusables"] == 0 for item in viewports)
+    responsive = 4 * sum(
+        not item["overflow"]["horizontalOverflow"]
+        and item["page"]["counts"]["offscreen_focusables"] == 0
+        and not item["overflow"].get("smallSvgTextSuspects", [])
+        and not item["overflow"].get("chartSizingSuspects", [])
+        for item in viewports
+    )
     semantics = max(0.0, 15 - static["error"] * 5 - static["warning"] * 1.5 - static["info"] * 0.25)
     evidence_score, evidence_detail = score_evidence(case, page)
     resilience = 5 if (not page.get("motion_declared") or reduced_animations == 0) else 2

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/frontend-craft-mark.svg" alt="Frontend Craft logo" width="88" height="88" />
+</p>
+
 # Frontend Craft
 
 Context-aware frontend design, implementation, and visual QA for AI coding agents.
@@ -6,13 +10,13 @@ Frontend Craft helps an agent turn a real product brief into a responsive, acces
 
 > Fit the product. Finish the task. Verify the result.
 
-[Why Frontend Craft](#why-frontend-craft) · [Install](#install) · [Usage](#usage) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Development](#development) · [License](#license)
+[Why Frontend Craft](#why-frontend-craft) · [Install](#install) · [Usage](#usage) · [How it works](#how-it-works) · [Validation](#validation) · [Development](#development) · [License](#license)
 
 ## Status
 
 Current release: `0.4.0`
 
-The release passes all seven locked acceptance checks in the unseen `anti-slop-forward-v5` suite: 93.18 anti-slop, 97.13 portfolio diversity, 91.38 execution, and zero generation failures. The earlier 0.3.0 snapshot ranked first in the five-case `heldout-v3` comprehensive tournament at 91.10; 0.4.0 has not been rerun on that now-public suite.
+The release passes all seven locked acceptance checks in the unseen `anti-slop-forward-v5` suite: 93.18 anti-slop, 97.13 portfolio diversity, 91.38 execution, and zero generation failures.
 
 This project treats benchmark failures as product data, not marketing copy.
 
@@ -22,9 +26,18 @@ Many frontend prompts fail in one of two ways: the result is visually generic, o
 
 | Capability | What it changes |
 |---|---|
+| Brief-fidelity contract | Separates requirements, prohibitions, safe creative freedom, evidence, and high-impact unknowns before visual exploration |
+| Behavior-truth contract | Requires controls to mutate every dependent state they claim to govern and keeps prototype action labels honest |
 | Brief-derived direction | Connects audience, outcome, trust, density, and content shape to visual decisions |
+| Visual-source workflow | Uses supplied, generated, or production references before code when visual quality is the primary outcome |
+| Reference acceptance gate | Rejects polished references that lack focus, product evidence, narrative continuity, or a credible mobile translation |
+| Two-pass design lead planning | Commits to one subject-specific direction, critiques it once, and spends boldness on one signature element |
+| Complexity and subtraction pass | Budgets novelty across the whole page and removes the strongest unsupported move before adding polish |
+| Risk-calibrated signature craft | Requires authored detail while moving novelty into clarity and recovery for high-risk product flows |
+| Middle-of-pack gate | Forces one focused correction when a result is correct and clean but still interchangeable or behaviorally generic |
 | Brand and product modes | Applies different quality bars to expressive marketing surfaces and task-heavy interfaces |
-| Anti-convergence seed | Breaks the model's recurring house style when a greenfield brief has no brand evidence |
+| Senior visual judgment | Anchors composition in product evidence, relevant references, and a rendered release gate |
+| Optional direction seed | Breaks a tie between evidence-backed directions without inventing the visual concept |
 | Progressive references | Loads only the guidance relevant to the current risk instead of one monolithic manual |
 | Responsive composition | Reorders, transforms, discloses, or contains content instead of merely shrinking desktop |
 | State and accessibility floor | Preserves keyboard flow, focus, errors, recovery, loading, empty, success, and destructive states |
@@ -34,13 +47,11 @@ Many frontend prompts fail in one of two ways: the result is visually generic, o
 
 ## Install
 
-Copy the complete `frontend-craft` folder into the skills directory used by your agent. For Codex on Windows, a typical global location is:
+Install with the Skills CLI:
 
-```text
-C:\Users\<you>\.codex\skills\frontend-craft
+```bash
+npx skills add hungson1002/frontend-craft
 ```
-
-Keep `SKILL.md`, `references/`, and `scripts/` together because the entrypoint routes to those relative resources. Automatic invocation remains enabled; explicit invocation also works.
 
 ## Usage
 
@@ -70,15 +81,20 @@ Frontend Craft does not target backend-only work or native interfaces with no fr
 ## How it works
 
 1. **Inspect** the existing stack, assets, content, components, and constraints.
-2. **Seed** only greenfield work without brand evidence, using a deterministic six-axis tie-breaker.
-3. **Frame** the user, outcome, register, density, and visual direction.
-4. **Shape** hierarchy, actions, responsive priority, and required states.
-5. **Systemize** type, color, spacing, containers, borders, elevation, and motion.
-6. **Build** with semantic HTML and native project patterns.
-7. **Verify** once with the deterministic audit and an existing browser path when available.
-8. **Stop** when the requested task and quality floor pass.
+2. **Frame** the brief-fidelity contract, user, outcome, register, density, and visual direction.
+3. **Source** and accept or reject a supplied, generated, or production visual reference when beauty is the primary outcome.
+4. **Seed** only when two evidence-backed directions remain tied.
+5. **Shape** hierarchy, actions, responsive priority, and required states.
+6. **Systemize** type, color, spacing, containers, a required visible radius family, optional borders, elevation, and motion.
+7. **Build** with semantic HTML and native project patterns.
+8. **Verify** with the deterministic audit, rendered comparison, and a subtraction-first correction when visual quality is in scope.
+9. **Stop** when the requested task and quality floor pass.
 
 The normal context budget is two focused references, or three for a mixed, dense, or redesign task. The core avoids loading the complete design manual for every request.
+
+### Senior-practice basis
+
+The project treats senior frontend craft as outcome ownership rather than decorative polish. Its quality model draws on public engineering practice: [Vercel Design Engineer Principles](https://vercel.com/design/engineer) and [Design Engineering at Vercel](https://vercel.com/blog/design-engineering-at-vercel) for whole-experience ownership, code prototyping, cross-input support, performance, and accessibility; [Linear's UI redesign](https://linear.app/now/how-we-redesigned-the-linear-ui) for environment, appearance, and hierarchy stress tests plus dogfooding; [GOV.UK progressive enhancement](https://www.gov.uk/service-manual/technology/using-progressive-enhancement) for resilient HTML-first delivery; [WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/) for interaction access; and [web.dev responsive design](https://web.dev/learn/design/) for layout, typography, input, and device adaptation. These sources inform project-native rules and rubrics; they are not copied style presets.
 
 ## Tools
 
@@ -106,38 +122,9 @@ It checks deterministic risks such as duplicate IDs, broken labels, unnamed cont
 
 Run `scripts/viewport_probe.js` through browser evaluation on a rendered page. It reports document overflow and elements crossing the viewport boundary, including layout failures that source inspection cannot prove.
 
-## Benchmarks
+## Validation
 
-Frontend Craft includes two complementary evaluation tracks.
-
-### Comprehensive frontend quality
-
-The recorded 0.3.0 `heldout-v3` tournament combines 65% blind rendered quality, 25% execution, and 10% efficiency across five held-out cases.
-
-| Rank | Condition | Score | Blind quality | Execution | Efficiency |
-|---:|---|---:|---:|---:|---:|
-| 1 | frontend-craft | **91.10** | **92.01** | 89.71 | **88.65** |
-| 2 | baseline | 87.86 | 89.99 | 88.75 | 71.75 |
-| 3 | frontend-design | 87.78 | 87.95 | 90.93 | 78.79 |
-| 4 | ui-ux-pro-max | 82.85 | 90.28 | **91.99** | 11.68 |
-
-Read [the held-out report](evals/results/heldout-v3.md) and [the tournament methodology](evals/METHODOLOGY.md).
-
-### Anti-slop specialization
-
-The competitive `anti-slop-v1` tournament exposed the 0.3.0 release's cross-brief convergence. It used five style-light briefs, 25 fresh generations, 15 anonymous page reviews, and three anonymous cross-case portfolio reviews.
-
-| Rank | Condition | Anti-slop | Page | Portfolio | Median tokens |
-|---:|---|---:|---:|---:|---:|
-| 1 | baseline | **91.76** | **93.50** | 84.80 | **123,024** |
-| 2 | ui-ux-pro-max | 90.06 | 91.07 | 86.03 | 142,860 |
-| 3 | frontend-design | 89.87 | 89.79 | **90.20** | 183,589 |
-| 4 | frontend-craft | 89.43 | 90.98 | 83.27 | 154,984 |
-| 5 | design-taste-frontend | 63.56 | 67.68 | 47.07 | 503,994 |
-
-Frontend Craft 0.3.0 remained strong on individual pages but repeated a pale editorial canvas, serif display type, warm accents, and boxed content grammar across unrelated briefs. Read [the competitive report](evals/results/anti-slop-v1.md).
-
-Release 0.4.0 was then evaluated only against locked absolute thresholds, as requested, on five unseen briefs. Each case received three independent page reviews and the complete set received three independent portfolio reviews.
+Release 0.4.0 was evaluated against locked absolute thresholds on five unseen briefs. The run generated five complete interfaces, used three independent page reviews per case, and received three independent cross-case portfolio reviews.
 
 | Metric | Required | 0.4.0 result |
 |---|---:|---:|
@@ -149,9 +136,7 @@ Release 0.4.0 was then evaluated only against locked absolute thresholds, as req
 | Execution | 88.00 | **91.38** |
 | Generation failures | 0 | **0** |
 
-Median total tokens fell to **126,015**, down 18.7% from Frontend Craft 0.3.0 in the competitive anti-slop run. Read [the forward-validation report](evals/results/anti-slop-forward-v5.md) for the complete development trail, hashes, category scores, and limitations.
-
-“Top” always means top among the recorded model, prompt suite, skill snapshots, and runtime. A market-wide claim would require more models, repeated samples, independently maintained prompts, and professional human reviewers.
+Median total usage was **126,015 tokens**. The locked cases, evaluation scripts, scoring schema, and aggregation tests remain in `evals/`; generated result artifacts are intentionally excluded from the repository.
 
 ## Project structure
 
@@ -170,6 +155,7 @@ frontend-craft/
 |   |-- accessibility-and-states.md
 |   |-- stack-integration.md
 |   |-- anti-patterns.md
+|   |-- visual-judgment.md
 |   `-- visual-qa.md
 |-- scripts/
 |   |-- audit_frontend.py
@@ -184,6 +170,7 @@ frontend-craft/
 |   |-- anti-slop-forward-v5-cases.yaml
 |   |-- tournament-rubric.yaml
 |   |-- anti-slop-rubric.yaml
+|   |-- visual-editor-rubric.yaml
 |   |-- run_tournament.py
 |   |-- evaluate_tournament.py
 |   |-- run_blind_review.py
@@ -205,6 +192,8 @@ python path/to/skill-creator/scripts/quick_validate.py .
 ```
 
 Behavioral changes should be driven by repeated failure classes, not one favorite landing page. Once a prompt has informed a change, treat it as tuning data and use new prompts for forward validation.
+
+For inexpensive iteration, `evals/visual-editor-rubric.yaml` reviews four rendered views with a compact JSON response. It is a correction tool, not a replacement for independent forward validation, and the published `0.4.0` scores predate this rubric.
 
 Contributions should preserve three properties:
 

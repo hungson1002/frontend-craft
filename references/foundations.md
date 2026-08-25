@@ -4,11 +4,11 @@ Use when establishing or correcting typography, color, spacing, hierarchy, and r
 
 ## Build roles, not a bag of values
 
-Define a small set of roles that explain why a value exists. Extend only when a real component cannot fit.
+Define only the roles the surface uses, and make each value explain why it exists. Extend only when a real component cannot fit.
 
 ```text
 Typography: display, heading, body, label, annotation, numeric
-Color: canvas, surface, text, muted, border, accent, status, focus
+Color: canvas, surface, text, muted, accent, status, focus; boundary only when needed
 Space: inline, control, group, section, frame
 Shape: control, container, overlay, pill
 Depth: flat, raised, overlay
@@ -29,9 +29,17 @@ Choose type by role and product character:
 
 Use family contrast only when roles benefit from it. One excellent family with width, weight, and optical-size variation can outperform an arbitrary serif/sans pairing.
 
+When typography carries brand identity, choose and ship it deliberately. Reuse an existing project face first; otherwise use a suitable local or web font when the environment and scope permit, with a tested fallback. A default system stack is a usability choice, not evidence of a distinctive art direction.
+
 Set line height from purpose: tight for short display text, moderate for controls, generous for prose. Constrain prose measure by reading comfort rather than container convenience. Test Vietnamese and other diacritic-heavy content before tightening line boxes.
 
 Do not rely on font weight alone for hierarchy. Combine size, spacing, placement, color, and measure. Avoid ultra-light text where rasterization or contrast weakens it.
+
+### Functional type floor
+
+Do not style navigation or controls like annotations. Persistent header brands, navigation links, and primary actions must remain readable during ordinary scanning, not only when the viewer leans in or zooms. Start near `1rem` for the brand and `0.875rem` for navigation and header actions; on narrow screens, keep the optical size and collapse or disclose the navigation rather than shrinking it. Treat these as starting floors, not a substitute for rendered judgment.
+
+Monospace faces, uppercase text, wide tracking, low contrast, and thin weights appear smaller than their CSS value. Compensate with size, weight, contrast, or less tracking. Reserve sub-`0.75rem` text for nonessential annotations, never for routes, actions, form labels, prices, status needed for a decision, or the only explanation of an icon. Check header hierarchy at 100% and 200% zoom before release.
 
 ## Color
 
@@ -73,16 +81,17 @@ Maintain a small number of alignment anchors across the page. Intentional overla
 
 ## Shape, borders, and elevation
 
-Radii express material character and grouping. Avoid giving every object the same large radius. Controls, cards, media, and overlays may need distinct roles, but the family should remain coherent.
+A visible corner-radius role is required on every delivered frontend. Apply it to at least one major container and to recurring controls where the chosen material permits. Establish a small family such as control, container, overlay, and pill: it should be obvious that corners were designed, without rounding every object identically. A sharp edge is still allowed when it expresses a specific material, data grid, or editorial rule, but it must not become the unexamined default for the whole surface.
 
-Use borders when boundaries matter, shadows when elevation matters, and background shifts when grouping matters. Combining all three on every container creates visual noise. Nested cards often indicate that spacing and headings should carry the hierarchy instead.
+Outline borders are optional. Use them when boundaries or states matter, shadows when elevation matters, and background shifts when grouping matters. Let spacing, alignment, shape, and typography carry most of the hierarchy. Combining border, shadow, and background contrast on every container creates visual noise, while nested framed cards often indicate that the structure should be simplified.
 
 ## Foundation acceptance check
 
 - Can each token be explained by a role?
 - Does the hierarchy survive grayscale and motion removal?
+- Are header navigation and actions readable without relying on hover, zoom, or unusually close viewing?
 - Are text measures and line breaks stable at intermediate widths?
 - Does accent scarcity preserve meaning?
+- Is the required radius family visible, coherent, and appropriate to the material rather than uniformly sharp or uniformly pill-shaped?
 - Do repeated relationships feel consistent without becoming monotonous?
 - Are component states part of the same visual system?
-

@@ -7,11 +7,11 @@
     "ranking": {
       "type": "array",
       "items": {"type": "string", "pattern": "^[A-Z]$"},
-      "minItems": 2
+      "minItems": 1
     },
     "entries": {
       "type": "array",
-      "minItems": 2,
+      "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,

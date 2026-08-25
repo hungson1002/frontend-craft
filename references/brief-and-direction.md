@@ -15,6 +15,20 @@ Identify before styling:
 
 Choose one primary register when the surface is mixed. A branded sign-in can be expressive around the form, but the form remains a predictable product task.
 
+## Lock brief fidelity
+
+Before selecting a direction, separate the brief into five internal buckets:
+
+| Bucket | What belongs there |
+| --- | --- |
+| Required | User outcome, named content, product behavior, sections, states, stack, breakpoints, and deliverable shape |
+| Prohibited | Every explicit "do not", off-limits style, asset source, dependency, feature, or workflow change |
+| Creative freedom | Composition, type, material, motion, and interaction choices the user actually left open |
+| Evidence | Existing tokens, components, assets, product behavior, real data, accepted references, and repository conventions |
+| High-impact unknown | Missing information that would change the product rather than a reversible visual choice |
+
+Do not let a strong reference or attractive prototype override `Required` or `Prohibited`. Proceed through reversible choices inside `Creative freedom`; ask only about a high-impact unknown. At release, trace each required item and prohibition to rendered, interactive, or source evidence. A direction that cannot pass this trace is drift, even when it looks polished.
+
 ## Set a usable direction
 
 Privately complete:
@@ -41,4 +55,4 @@ Before editing, record exact routes, labels, terminology, controls, options, dat
 
 After editing, compare against the inventory. Responsive transformation may change placement or representation, but must not silently remove a route, option, decision field, state, or recovery path.
 
-The direction is ready when it explains fit, memorable character, familiar elements, strongest content, narrow-screen change, what would be over-designed, and why it would fail the noun-swap test for a neighboring brief.
+The direction is ready when it explains fit, memorable character, familiar elements, strongest content, narrow-screen change, what would be over-designed, why it would fail the noun-swap test for a neighboring brief, and how every hard constraint will remain traceable in the result.
