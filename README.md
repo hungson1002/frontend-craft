@@ -78,6 +78,12 @@ Useful task shapes:
 
 Frontend Craft does not target backend-only work or native interfaces with no frontend surface.
 
+### Working with Impeccable
+
+Frontend Craft can cooperate with [Impeccable](https://github.com/pbakaus/impeccable) without requiring it. When a project already contains `PRODUCT.md`, `DESIGN.md`, or `.impeccable/design.json`, Frontend Craft uses those files as design evidence and preserves them unless you ask for changes.
+
+Use Impeccable for an explicitly requested visual exploration, critique, or live browser-annotation pass; use Frontend Craft to carry the accepted direction through native implementation, behavior, responsive composition, accessibility, and final rendered verification. Assign one tool to each pass so audits and polish loops are not duplicated. The detailed handoff policy lives in [`references/ecosystem-cooperation.md`](references/ecosystem-cooperation.md).
+
 ## How it works
 
 1. **Inspect** the existing stack, assets, content, components, and constraints.

@@ -36,6 +36,7 @@ Read only references that can change the result. The normal budget is **two refe
 - Complex interaction or motion is central: [interaction-and-motion.md](references/interaction-and-motion.md)
 - Accessibility-critical task, complex forms, keyboard, or recovery risk: [accessibility-and-states.md](references/accessibility-and-states.md)
 - Existing framework or architecture integration: [stack-integration.md](references/stack-integration.md)
+- Impeccable or another design-agent layer is already configured: [ecosystem-cooperation.md](references/ecosystem-cooperation.md)
 - Diagnose a generic/noisy draft: [anti-patterns.md](references/anti-patterns.md)
 - High-polish work, an explicit beauty bar, or a visually rejected draft: [visual-judgment.md](references/visual-judgment.md)
 - Existing browser path is ready for final inspection: [visual-qa.md](references/visual-qa.md)
@@ -53,6 +54,8 @@ Read all selected references in **one batched tool call**. Do not discover them 
 5. **Build:** use native stack patterns, semantic HTML, resilient layout primitives, real product copy, and only natural component boundaries.
 6. **Verify:** run one combined static/syntax check and one existing browser viewport/interaction pass when visual quality or responsive composition is part of the result. Check computed geometry as well as screenshots. Fix evidence-backed defects once and recheck only what changed. If rendering is unavailable, deliver only as visually unverified and do not call the surface complete or high-polish.
 7. **Stop:** finish when the core task, required states, responsive floor, and requested checks pass.
+
+When project-owned design context already exists in `PRODUCT.md`, `DESIGN.md`, or `.impeccable/design.json`, treat it as repository evidence during `Inspect`; do not regenerate or silently overwrite it. If Impeccable is available, use `ecosystem-cooperation.md` to assign one owner to each planning, critique, audit, and polish pass instead of running duplicate workflows.
 
 For a request where visual quality is the primary outcome, insert the visual-source workflow below before `Shape`, and compare the render against that source during `Verify`.
 
