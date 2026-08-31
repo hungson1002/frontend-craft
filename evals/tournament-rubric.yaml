@@ -8,7 +8,7 @@ blind_quality:
   total_points: 95
   normalize_to: 100
   categories:
-    direction: {weight: 18, label: Context fit and art direction}
+    direction: {weight: 18, label: Brief, audience, product, and existing-system fit}
     task: {weight: 18, label: Task clarity and information architecture}
     visual_system: {weight: 15, label: Typography, color, spacing, and system coherence}
     responsive: {weight: 14, label: Responsive composition}
@@ -18,9 +18,9 @@ blind_quality:
   scale:
     0: broken or incompatible
     1: major defects
-    2: usable but weak or generic
+    2: usable but weak or insufficiently supported by the brief
     3: competent with visible gaps
-    4: strong and specific
+    4: strong and context-supported
     5: exceptional with no material defect
 
 execution:

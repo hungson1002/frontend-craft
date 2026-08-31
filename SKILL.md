@@ -1,130 +1,203 @@
 ---
 name: frontend-craft
-description: Design, build, review, or improve context-aware frontend interfaces with senior-level visual judgment, task clarity, responsive behavior, accessibility, and rendered QA. Use for landing pages, product surfaces, dashboards, commerce, forms, portfolios, design systems, and frontend redesigns. Do not use for backend-only work or native interfaces with no frontend surface.
+description: Create, redesign, review, or polish frontend interfaces with brief-led creative exploration, product correctness, responsive accessibility, interaction quality, and rendered visual QA. Use for web pages, brand experiences, product surfaces, dashboards, commerce, forms, portfolios, and design systems. Do not use for backend-only work or native interfaces with no web surface.
 ---
 
 # Frontend Craft
 
-Ship interfaces that are specific to their product, complete the real task, and survive narrow screens and edge states. Treat design, implementation, and verification as one job.
+Create interfaces that are useful, visually resolved, and particular to the current product. This skill has no house style. It must neither imitate another frontend skill nor retreat into an unstyled engineering wireframe.
 
-## Select a mode
+## Modes
 
-- **Create:** shape and build a new surface.
-- **Redesign:** inventory what must survive, then improve the existing surface.
+- **Create:** explore, choose, and implement a new interface.
+- **Redesign:** preserve the existing inventory, then improve it.
 - **Review:** diagnose without editing unless asked.
 - **Polish:** improve an already-correct surface without expanding scope.
 
-Proceed when the mode is evident. Ask one question only when two plausible answers would materially change the product.
+Proceed when the mode is clear. Ask one question only when a missing product or visual choice would materially change the result.
 
-### Design-lead stance
+## Evidence order
 
-For visually led creation or redesign, work as the design lead responsible for a client who will reject an interchangeable result. Use available project and conversation evidence about their preferences. Ground the direction in the subject's own materials, instruments, artifacts, behaviors, and language; take one aesthetic risk that strengthens that fit, then keep the rest disciplined. Do not confuse risk with adding more effects.
+Resolve decisions in this order:
 
-### Brief-fidelity gate
+1. User requirements, prohibitions, references, and feedback.
+2. Existing brand assets, tokens, content, workflows, and repository conventions.
+3. Audience task, environment, risk, and expected familiarity.
+4. Relevant production references or established design systems.
+5. General frontend judgment.
 
-Before visual exploration, privately lock five buckets: **required outcome and content**, **hard prohibitions**, **safe creative freedom**, **product or repository evidence**, and **high-impact unknowns**. Preserve the user's exact negatives; do not reinterpret a forbidden style, dependency, asset type, feature, or deliverable shape as a soft preference. Ask only when a high-impact unknown changes the product. During verification, trace every requirement and prohibition to rendered or behavioral evidence. A visually strong result that violates this contract fails before aesthetic scoring.
+Never reverse this order to satisfy a trend. Words such as modern, premium, bold, clean, creative, or beautiful express a quality bar, not a style family.
 
-## Spend context deliberately
+## Creative engine
 
-Read only references that can change the result. The normal budget is **two references**, or **three** for a mixed, dense, or redesign task. Exceed three only for a multi-file application with independently verified risks.
+### Find the raw material
 
-- Ambiguous direction, brand-led work, or redesign: [brief-and-direction.md](references/brief-and-direction.md)
-- Landing, campaign, portfolio, or editorial brand surface: [brand-surfaces.md](references/brand-surfaces.md)
-- App, dashboard, form, commerce, settings, or internal tool: [product-surfaces.md](references/product-surfaces.md)
-- Tokens, type, palette, spacing, or hierarchy is the central problem: [foundations.md](references/foundations.md)
-- Dense data, intermediate widths, long content, or a known mobile risk: [responsive.md](references/responsive.md)
-- Complex interaction or motion is central: [interaction-and-motion.md](references/interaction-and-motion.md)
-- Accessibility-critical task, complex forms, keyboard, or recovery risk: [accessibility-and-states.md](references/accessibility-and-states.md)
-- Existing framework or architecture integration: [stack-integration.md](references/stack-integration.md)
-- Impeccable or another design-agent layer is already configured: [ecosystem-cooperation.md](references/ecosystem-cooperation.md)
-- Diagnose a generic/noisy draft: [anti-patterns.md](references/anti-patterns.md)
-- High-polish work, an explicit beauty bar, or a visually rejected draft: [visual-judgment.md](references/visual-judgment.md)
-- Existing browser path is ready for final inspection: [visual-qa.md](references/visual-qa.md)
+Before layout, identify what is genuinely specific to the subject:
 
-Do not load a specialist reference merely because its topic appears in the universal floor below. For a clear product task, start with `product-surfaces.md` plus the single highest-risk specialist. For clear brand work, use `brief-and-direction.md` plus `brand-surfaces.md`; add one specialist only when the brief makes that risk central.
+- a product object, state, result, transformation, or comparison;
+- a repeated user behavior or physical gesture;
+- a content structure, dataset, place, process, material, constraint, or point of view;
+- an existing brand asset, visual rule, voice, or recognizable interface pattern.
 
-Read all selected references in **one batched tool call**. Do not discover them one at a time across separate turns. If one reference plus this file already resolves the task, start building.
+Do not invent fake metrics, decorative metadata, meaningless controls, abstract product evidence, or poetic copy to manufacture specificity.
 
-## Working loop
+### Explore relationships, not styles
 
-1. **Inspect:** locate the entry point, reusable components, tokens, assets, content, and constraints. On redesigns, inventory routes, terms, controls, options, states, and data before editing.
-2. **Frame:** identify the concrete subject, user, single primary outcome, surface register, content density, and the subject's own visual or operational vocabulary. Keep it internal unless alignment is needed.
-3. **Shape:** derive the opening and section grammar from the brief's strongest content objects, operations, and relationships before choosing a visual treatment; then establish actions, states, and responsive priority.
-4. **Systemize:** choose only the type, color, spacing, container, shape, depth, and motion roles the surface needs. Define one reusable page-container primitive and the shared alignment axes before styling sections. A visible corner-radius role is required; outline borders and elevation remain optional. Reuse the project system first.
-5. **Build:** use native stack patterns, semantic HTML, resilient layout primitives, real product copy, and only natural component boundaries.
-6. **Verify:** run one combined static/syntax check and one existing browser viewport/interaction pass when visual quality or responsive composition is part of the result. Check computed geometry as well as screenshots. Fix evidence-backed defects once and recheck only what changed. If rendering is unavailable, deliver only as visually unverified and do not call the surface complete or high-polish.
-7. **Stop:** finish when the core task, required states, responsive floor, and requested checks pass.
+For a visually important create/redesign task, privately form two or three materially different **structural concepts** before coding. Each concept must specify:
 
-When project-owned design context already exists in `PRODUCT.md`, `DESIGN.md`, or `.impeccable/design.json`, treat it as repository evidence during `Inspect`; do not regenerate or silently overwrite it. If Impeccable is available, use `ecosystem-cooperation.md` to assign one owner to each planning, critique, audit, and polish pass instead of running duplicate workflows.
+- what owns the first viewport;
+- how the visitor moves through or manipulates the content;
+- where density rises and falls;
+- what changes on mobile;
+- which real product evidence carries the composition.
 
-For a request where visual quality is the primary outcome, insert the visual-source workflow below before `Shape`, and compare the render against that source during `Verify`.
+Concepts must differ in information relationship or interaction, not merely palette, font, radius, alignment, or effects. Reject any concept that still works unchanged after swapping the product nouns with an unrelated business. Choose one concept using task clarity, content fit, visual potential, responsive credibility, and implementation feasibility. Do not show a menu unless the user asks.
 
-### Net-new surface gate
+### Originality gate
 
-When no existing brand system or supplied asset establishes the direction, first derive a product-specific artifact, operation, or evidence shape. Only if two evidence-backed directions remain equally plausible, optionally run `scripts/direction_seed.py "<brand name> <primary task>"` once as a tie-breaker. Never let the seed invent the hero subject, palette, or visual style without product evidence.
+Before implementation, audit the chosen concept against the project's existing examples and the model's common frontend defaults. The purpose is not novelty for its own sake; it is to prevent an unrelated visual formula from being mistaken for product character.
 
-For a new brand, landing page, or editorial surface, check the model's familiar clusters before coding: warm cream with serif display; teal/forest with a warm accent; tracked uppercase eyebrows; copy beside a raised module; repeated pale and dark bands; thin-frame card grids; or the alternate kit of extra-bold grotesque, micro-labels, hard rules, saturated bands, and outlined panels. These motifs are evidence signals, not defects. Keep them when the brief, supplied reference, core artifact, or material logic makes the exact combination convincing. Revise the composition, type, assets, and rhythm when the cluster is merely interchangeable with another brand. Do not reject a coherent direction by counting motifs.
+Treat these as warning signals when they were not requested or derived from real content:
 
-When the user supplies a visual reference, extract its hierarchy, material relationships, image role, density, and motion rhythm as a quality anchor; do not copy its brand expression. For brand-led work without adequate assets, decide whether typography and code-native graphics are sufficient. If an available image-generation tool can materially improve the result within the user's scope, create the smallest coherent set of original, section-specific assets and design around them instead of compensating with generic gradients, glows, or card chrome.
+- oversized serif headline plus tiny tracked uppercase labels;
+- dark monochrome background with one fluorescent accent;
+- centered hero copy facing a decorative 3D object;
+- floating glass cards, pill navigation, metric strips, or bento grids;
+- an editorial poster composition used for a tool or application;
+- gradients, grain, grid lines, orbit diagrams, or cursor effects used as borrowed atmosphere;
+- architectural diagrams, galleries, laboratories, archives, or luxury language invented only to make a demo feel designed.
 
-Also reject the first visual stereotype suggested by the subject (for example soil becoming brown-green or civic transport becoming teal). A domain association is a clue, not sufficient art direction; combine it with a specific operation, constraint, place, era, audience behavior, or supplied asset.
+One such device may be appropriate. If the concept depends on several of them without evidence from the brief, reject it and choose a different structure. Do not merely recolor, round, flatten, or rename the same composition.
 
-### Visual-source workflow
+Write a private one-sentence provenance test: **“This interface could only belong to this product because…”** The sentence must point to a real task, object, content relationship, or interaction. If it points mainly to typography, palette, mood, or effects, exploration is not finished.
 
-Use this workflow for a beautiful or premium landing page, portfolio, campaign, visually led redesign, or a draft rejected for its appearance. Do not use it for a routine component change, bug fix, or task-heavy product surface whose visual system is already established.
+For a repository containing prior visual experiments, inspect enough of them to avoid repeating their dominant layout, type hierarchy, palette logic, signature ornament, and interaction model. A new example must differ on at least three of those five axes unless continuity is explicitly requested.
 
-1. Gather the strongest available anchors: supplied brand/reference material first, otherwise two to three relevant production references when browsing is available. Extract relationships rather than averaging them into a mood board.
-2. Make a compact internal plan with palette roles, at least two type roles when typography carries identity, a one-sentence or ASCII page silhouette, the dominant artifact, one signature element, and one justified aesthetic risk.
-3. Critique the plan against the brief and a neighboring unrelated product. Revise the first choice that feels reusable or fashionable, then commit. Do not keep generating directions after one evidence-backed correction.
-4. When image generation can materially clarify a direction that supplied or production references do not, create one candidate frame for the opening and representative silhouette. Generate more only when the first frame leaves a specific unresolved relationship. A generated frame is a candidate source, not authority and not a mandatory asset.
-5. Apply the reference acceptance gate in `visual-judgment.md`. Reject a frame that lacks one clear owner, replaces product evidence with invented spectacle, stacks unrelated visual mechanisms, or has no credible mobile translation. Revise one specific defect once; if it still fails, use the stronger production reference or proceed with a code-native direction.
-6. From the accepted source, extract a compact internal contract: one leading relationship, one supporting relationship, dominant artifact, page silhouette, type relationship, palette roles, image-to-copy ratio, spacing rhythm, material behavior, motion idea, and mobile recomposition. Everything else in the source is optional noise. Do not treat generated text or invented UI as product truth.
-7. Implement the interface as a translation of that contract while using real copy, semantic structure, believable states, and native controls. Invent only details the accepted source leaves unresolved.
-8. Render the first viewport and full page at desktop and mobile. Compare them with the accepted source for hierarchy, composition, typography, asset role, density, and character. Make the first correction by subtracting or quieting the strongest unsupported design move; add detail only when subtraction cannot fix the highest-order mismatch. Re-render the affected views and allow at most one further visual correction.
+### Build visual character from the chosen concept
 
-If no visual source can be inspected and no render can be produced, continue only when useful to the user, label the result visually uncalibrated, and do not claim high polish. An accepted source guides the work; the rendered interface remains the final evidence.
+Character is the cumulative relationship between scale, proportion, rhythm, alignment, type, color, imagery, shape, depth, and motion. It is not a required gimmick.
 
-## Universal craft floor
+- Establish one dominant relationship and let supporting decisions reinforce it.
+- Use contrast deliberately: large/small, dense/quiet, rigid/fluid, near/far, static/responsive. A composition with no contrast often feels unfinished; one with equal contrast everywhere feels noisy.
+- Make whitespace active. It should frame, separate, delay, or focus, not merely fill unused space.
+- Give sections different geometry only when their content relationships differ. Repetition can create rhythm; variation can mark a change. Neither is automatically superior.
+- Typography must provide hierarchy and voice appropriate to the subject. Do not use oversized display type, mixed families, tiny uppercase labels, or extreme tracking as automatic creativity.
+- Color must establish hierarchy, state, atmosphere, or brand recognition. Do not add an accent simply because the page feels plain.
+- Imagery, illustration, Canvas, SVG, WebGL, texture, or generated assets are justified when they carry real content or the chosen experience; never use them to cover weak composition.
+- Motion must explain continuity, hierarchy, feedback, spatial change, or subject behavior. Cursor following, parallax, physics, scroll pinning, and 3D are absent unless the product relationship needs them.
 
-- Give the surface one coherent point of view derived from audience and purpose. Do not apply a fashionable style by default.
-- On an expressive surface, treat novelty as a page-level budget: one dominant signature and one coherent motion relationship. Supporting regions may vary their layout, but they must not introduce equally loud identities or unrelated scroll mechanisms.
-- Before styling a visually led surface, state an internal design thesis: the dominant content artifact, the composition rule that gives it priority, and the material/type relationship that supports it. If the thesis is only an adjective or trend label, it is not ready.
-- Run a noun-swap check before styling: if the same type, palette, material, and composition would still fit an unrelated brief after its nouns change, revise the direction around a subject-specific operation, constraint, artifact, or behavior. Do not use a broad register such as creative, community, technical, or premium as sufficient visual evidence.
-- When the brief explicitly sets a high visual bar, require one product-native signature moment and one coherent behavioral echo or tactile state detail. The second may be quiet, and on high-risk product flows clarity or recovery can be the signature. A display font, palette, gradient, corner radius, generic fade-up reveal, or hover lift is not sufficient authorship by itself.
-- Do not assume a split marketing hero, repeated eyebrow-plus-headline sections, alternating full-width color bands, or a closing CTA block. Use any of them only when its information relationship or user task requires it.
-- Make the primary task or message obvious in the first meaningful viewport.
-- Use specific domain language. Do not add filler metrics, fake proof, badges, cards, gradients, icons, or motion just to look designed.
-- Treat copy as interface material: write from the user's side, use concrete verbs, keep one name for each action across controls and feedback, and make errors or empty states explain the next step. Cleverness must not replace clarity.
-- Treat persistent header text as functional type, not decorative metadata. Brand, navigation, and primary header actions should normally render around `0.875rem` or larger, with the brand around `1rem` or larger; preserve that optical legibility on narrow screens by collapsing navigation instead of shrinking it. Smaller sizes require an existing system plus rendered evidence at 100% and 200% zoom. Monospace, uppercase, and wide tracking need optical compensation; never use 7–11px navigation to manufacture technical sophistication.
-- Prefer a real product state, meaningful photograph, specimen, diagram, or result as the dominant visual. Abstract generated art is not product evidence and must not carry the hero unless abstraction is itself the product or established brand language.
-- Give every image stable geometry before it loads: use intrinsic `width` and `height` or an explicit aspect-ratio container, preserve the source ratio unless cropping is intentional, and choose `object-fit: contain` for complete artifacts versus `cover` only for a designed crop. Never stretch media to satisfy a layout, let a screenshot grow taller than its narrative role, or use one oversized image to conceal weak composition. At required viewports, investigate every `imageSizingSuspects` result from `scripts/viewport_probe.js`; confirm severe cover crops by inspecting the subject, not just the box.
-- Express unequal importance with unequal scale, density, alignment, or rhythm; avoid repeated equal-weight sections.
-- Give every delivered frontend a visible corner-radius role and apply it to at least one major container plus recurring interactive controls where the material permits. Define a coherent family rather than leaving every surface sharp or giving every object the same radius. Outline borders remain optional and must communicate a real boundary or state; do not use them as a substitute for shape, spacing, alignment, or contrast.
-- Keep product controls familiar and primary actions scarce. Novelty must earn its cognitive cost.
-- Recompose mobile; do not merely shrink desktop. Never hide decision-critical data or actions to make a layout fit. Transform, disclose, or contain them with an obvious affordance.
-- Keep functional and metadata text readable on mobile; decorative scale may shrink, labels may not become fine print.
-- Tables and charts need an explicit narrow-screen strategy. Preserve row identity and the fields required for the decision; if scrolling is necessary, contain it, signal it, and keep identity or actions reachable. A wide child is contained only when every grid/flex ancestor through the page track can shrink (`min-width: 0`) and the scroller itself owns `width/max-width: 100%` plus overflow; verify `documentElement.scrollWidth === innerWidth` rather than trusting the wrapper declaration. When overriding a grid at a breakpoint, preserve every content track or explicitly place/stack its children; declaring one column on a former axis-plus-plot grid can collapse the plot into an implicit min-content track. Do not scale a desktop visualization until axes, legends, values, or targets become fine print. SVG text uses the viewBox coordinate system and shrinks with it: `font-size="12"` is not 12 rendered CSS pixels when a 760-unit chart is fitted into 320px. Recompute a mobile coordinate system, move labels into HTML, simplify the view, or provide an equivalent readable summary; verify rendered text bounds and plot occupancy rather than source attributes.
-- Fixed or sticky UI must reserve space and must not cover controls, focused content, errors, or the on-screen keyboard at 320px or 200% zoom.
-- Regions intended to share a page axis must use the same container primitive or demonstrably equivalent insets. A bounded block intended to be centered needs an explicit centering mechanism; `width` or `max-width` alone is not centering. Treat a left/right inset difference above 2 CSS pixels as a defect unless the asymmetry is intentional and visibly supports the composition.
-- Treat overlap as opt-in. Normal-flow content must reserve its own space; do not place major sibling regions with viewport-relative absolute or sticky coordinates where wrapping can make their bounds collide. When overlap is intentional, keep it inside one owning container, define stacking and clipping, provide a non-overlapping narrow-screen and reduced-motion state, and verify intermediate widths plus 200% zoom.
-- Preserve every existing route, term, option, state, and workflow on redesign unless the user authorizes removal. Compare the inventory after editing.
-- Implement necessary loading, empty, error, success, permission, disabled, and destructive states. State updates must be idempotent: do not duplicate error nodes, IDs, descriptions, or listeners.
-- Before polishing a task-led surface, trace every visible control as **input → observable state change → feedback → recovery or next state**. A filter, comparison, period, variant, or sort control must update the affected content rather than only acknowledge the click. Time-range controls must change the actual sample window or aggregation and its axis/domain labels across dependent metrics, charts, and records; changing only totals, captions, or dates is false state. Remove options the available prototype data cannot truthfully represent. A copy, download, save, submit, start, or continue action must perform that verb or use an honest prototype label that names the local behavior. A toast is feedback, not a substitute for the promised state change. Inactive carousels, steps, panels, drawers, and off-canvas regions must be `hidden`, `inert`, or otherwise removed from keyboard access—not merely translated or clipped offscreen.
-- Use semantic structure, keyboard operation, visible focus, adequate contrast, useful target sizes, and reduced-motion behavior. Before programmatic focus, make the target natively focusable or use `tabindex="-1"`.
-- Prefer one coherent motion language plus purposeful control feedback. On an explicitly expressive brand surface, storyboard the opening, scroll progression, settled state, and reduced-motion alternative before implementation; motion must explain hierarchy, continuity, feedback, spatial change, or brand character.
-- Do not add dependencies, external services, QA infrastructure, or broad refactors unless required. Generated assets are appropriate only when they materially carry the chosen art direction and an available tool can create them within scope; keep the set small and coherent.
+Without a brand or reference, do not default to either fashionable spectacle or sterile neutrality. Make a confident decision from the subject's raw material, then judge the render rather than defending the rationale.
 
-## Execution budget
+## Workflow
 
-- Batch related discovery and reference reads. Do not echo large files or full diffs repeatedly.
-- For a standalone page, use one implementation pass, one combined static/syntax check, one existing browser/probe pass, and one focused correction with affected recheck. For an explicitly high-polish brand surface, allow one additional visual correction only when the rendered evidence shows a material hierarchy, asset, or motion defect.
-- Reuse an existing preview, browser session, or harness. Do not install browser packages or build screenshot/CDP tooling for ordinary delivery.
-- Retry a failing browser mechanism once, then use one already-available alternative or report the limitation.
-- Implement only requested workflows and enough realistic data to prove them. Prefer compact CSS/JS patterns over duplicated demo variants, while keeping semantics and clarity.
-- For a standalone page, treat 40 KB of HTML as a complexity review point, not a target. If larger, remove duplicated markup, extra sample data, ornamental sections, and bespoke state variants before removing requirements. Centralize state and rendering; do not build a miniature application beyond the brief.
-- After writing standalone HTML, run the exact audit command below with `--fail-on warning`. It also checks inline JavaScript when Node.js is available. Do not author ad hoc Node/PowerShell validators, required-ID scans, or size gates. Make at most one correction from its output.
+1. **Read:** page kind, audience, primary task, required content, constraints, references, stack, and success state.
+2. **Inventory:** on redesign, record routes, labels, controls, options, states, data, assets, and behaviors that must survive.
+3. **Structure:** set reading order, action hierarchy, content relationships, component boundaries, and responsive priority in grayscale.
+4. **Explore:** form structural concepts when visual quality matters; choose one and commit.
+5. **Differentiate:** apply the originality gate and record why the result belongs to this product rather than to a generic design showcase.
+6. **Systemize:** define only the type, color, spacing, container, shape, image, depth, and motion roles the chosen concept needs.
+7. **Prototype:** implement the real task and a small deterministic state model before decorative finish.
+8. **Craft:** tune proportion, optical alignment, rhythm, copy, states, transitions, and material consistency in the actual render.
+9. **Verify:** inspect required viewports and interactions; correct the highest-order defect and recheck affected views.
 
-## Verification and delivery
+## Product correctness
+
+Identify the object, current state, primary and secondary actions, decision information, latency/failure points, and destination after completion.
+
+- Trace every visible control as **input -> affected state -> visible evidence -> feedback -> recovery or next state**.
+- A filter, range, period, comparison, sort, variant, or tab must update all dependent summaries, records, chart domains, labels, and status copy from one state model.
+- "Copy" copies with a fallback; "download" produces a file; "save" survives the promised scope; "continue" advances. When a real destination is outside scope, label the prototype behavior honestly.
+- Implement task-relevant loading, first-use empty, filtered empty, error, success, disabled, permission, stale/offline, and destructive states.
+- Preserve existing routes, workflows, terms, options, states, and analytics-sensitive labels during redesign unless removal is authorized.
+- Keep inactive dialogs, panels, carousels, and off-canvas regions hidden or inert so they leave the tab order.
+- Never interpolate raw user input into `innerHTML`.
+
+## Implementation
+
+- Inspect the existing framework, rendering model, styling system, tokens, components, icons, fonts, motion dependencies, tests, and preview commands.
+- Follow the established stack. Do not add a second styling system, state library, icon family, or component system for convenience.
+- Add a dependency only when the requested behavior genuinely needs it and a native implementation would be less reliable or maintainable.
+- Use semantic HTML for content and actions even when Canvas or WebGL carries the visual world.
+- Extract a component when it repeats meaningfully, owns behavior/state, or creates a useful boundary; avoid wrapper fragmentation.
+- Keep state local until sharing is required. Derive values instead of synchronizing redundant state. Clean up listeners, observers, timers, and animation frames.
+- Give media stable dimensions, preserve source ratios, and use `cover` only for a deliberate crop.
+- Never hide a layout defect with global overflow suppression.
+
+## Responsive behavior
+
+- Inspect 320, 390, 768, 1024, and 1440 CSS pixels when applicable, plus intermediate widths.
+- Recompose when content priority changes; otherwise preserve the structure. Mobile must retain the concept, not merely stack or shrink desktop.
+- Never hide decision-critical content or actions to make a viewport fit.
+- Functional text stays readable; charts and SVG labels must be judged by rendered size, not source attributes.
+- Wide tables require a deliberate detail, disclosure, prioritized-column, or contained-scroll strategy. Keep identity and primary actions reachable.
+- Every grid/flex ancestor of a wide child needs a shrink path (`min-width: 0`); the owning scroller needs `width/max-width: 100%` and overflow.
+- Fixed/sticky UI reserves space and never covers focused content, errors, controls, or the on-screen keyboard.
+- Normal-flow content reserves its own space. Intentional overlap belongs to one owning container and needs a non-overlapping narrow-screen and reduced-motion state.
+- Mark deliberate overlap with a shared `data-overlap-owner`; this does not waive visual inspection. Never add `data-probe-ignore-collision` just to pass.
+
+## Accessibility and interaction
+
+- Use semantic structure, persistent labels, useful alternative text, visible focus, adequate contrast, and targets suitable for touch.
+- DOM order must match reading and keyboard order. Manage focus for dialogs, inserted content, validation summaries, and multi-step transitions, then return it logically.
+- Errors explain what happened and how to fix it, preserve values, use stable error nodes, and connect programmatic descriptions without duplication.
+- Do not rely on color, hover, animation, or precision dragging for essential meaning or completion.
+- Motion communicates feedback, continuity, hierarchy, spatial relationships, or character. Direct manipulation responds immediately; routine controls do not bounce or delay use.
+- Honor `prefers-reduced-motion` with a designed stable state, not merely near-zero durations.
+- Pause continuous rendering and observers when hidden or offscreen.
+
+## Rendered craft review
+
+Source quality and passing tests do not prove visual quality. Review the real page at normal size and as a thumbnail.
+
+### First viewport
+
+- Is the product or purpose identifiable within seconds?
+- Does the correct content or task own attention?
+- Is the next action evident without competing calls?
+- Does the composition have intentional contrast and balance rather than uniform boxes or accidental emptiness?
+
+### Full experience
+
+- Does the page accumulate meaning, or merely repeat sections?
+- Are scale, spacing, type, color, imagery, boundaries, and motion part of one coherent logic?
+- Are dense and quiet moments placed for content reasons?
+- Does every visual element either communicate, orient, operate, or reinforce the chosen concept?
+- Is the result visually resolved without needing the concept statement to excuse it?
+- Does it avoid the dominant visual grammar of prior examples unless continuity was requested?
+- If the brand name and copy were removed, would the interaction and content geometry still reveal what kind of product this is?
+
+### Visual acceptance
+
+Do not equate technical cleanliness with beauty. A visually important result is accepted only when the rendered page has all of the following:
+
+- a clear visual owner rather than several equally loud ideas;
+- deliberate proportion at both viewport scale and component scale;
+- a recognizable rhythm that is neither uniformly sparse nor uniformly dense;
+- typography fitted to the content and interface behavior, not selected as decoration;
+- product evidence integrated into the composition rather than placed in generic containers;
+- interaction that strengthens the concept and remains understandable without motion;
+- no obvious resemblance to an unrelated starter, previous demo, or fashionable template.
+
+If any two are weak, revise the composition. If the weakness survives one focused correction, replace the concept rather than polishing its surface.
+
+### Mobile
+
+- Does mobile preserve the task, hierarchy, and character?
+- Are controls reachable and labels readable without horizontal document overflow?
+- Have overlaps, wide graphics, complex interactions, and hover discoveries been translated appropriately?
+
+### Correction order
+
+1. Broken behavior, accessibility, or lost content
+2. Overflow, clipping, overlap, and responsive failure
+3. Wrong visual owner or weak task hierarchy
+4. Flat rhythm, poor proportion, weak typography, or unsupported visual decisions
+5. State communication and interaction feel
+6. Micro-alignment and decorative finish
+
+For a high-quality visual task, allow up to two focused render corrections. If the page is still unattractive after fixing its highest-order composition problem, replace the structural concept instead of adding effects.
+
+## Deterministic gates
 
 For standalone or rendered HTML, run once:
 
@@ -132,8 +205,10 @@ For standalone or rendered HTML, run once:
 python <frontend-craft-directory>/scripts/audit_frontend.py <file-or-directory> --fail-on warning
 ```
 
-The audit is a deterministic gate, not proof of visual quality. If a reliable browser path already exists, inspect 320, 390, 768, 1024, and 1440 widths, core interactions, keyboard flow, overflow, wrapping, error/success behavior, and reduced motion. Exercise each distinct action verb once and confirm the promised state change, not only click feedback. For a range/filter/comparison family, exercise one non-default and one boundary or empty-producing option, then compare dependent values, sample count, chart domain/axis, records, and status copy. On dense data, inspect chart labels and table decisions at 320px and 200% zoom rather than accepting document-level overflow alone. For an aesthetic deliverable, also inspect the first viewport and full-page silhouette at thumbnail scale; if the visual idea needs a paragraph of explanation, redesign it instead of defending it. Otherwise state what remains unrendered; do not construct a new harness or claim senior-level polish.
+Run `scripts/viewport_probe.js` at inspected widths. Zero unresolved `overflowingElements`, `unownedCollisionSuspects`, and `clippedTextSuspects` is required. Also investigate image sizing, tiny rendered SVG text, collapsed chart tracks, and container misalignment.
 
-For high-polish work with four rendered views, apply `evals/visual-editor-rubric.yaml`. A result can pass structural checks and still fail as middle-of-pack: if signature craft is below its threshold or the surface remains interchangeable, make one focused correction to composition, product evidence, or behavior. Do not compensate with more decoration across the page.
+Exercise pointer, touch-equivalent, and keyboard paths; non-default and boundary range/filter values; 200% zoom; long content; reduced motion; and each distinct action verb.
 
-Lead with what changed, then validation and unresolved risks. Never claim responsive or visual quality without rendering the affected surface.
+If no browser rendering path works, label the result an incomplete draft. Do not claim it is beautiful, polished, responsive, accessible, or visually accepted from source alone.
+
+Stop when the requested task, preserved inventory, required states, geometry gates, and rendered craft checks pass.

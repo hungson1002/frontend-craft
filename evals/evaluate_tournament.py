@@ -175,6 +175,8 @@ def automated_score(case: dict[str, Any], static: dict[str, int], page: dict[str
     responsive = 4 * sum(
         not item["overflow"]["horizontalOverflow"]
         and item["page"]["counts"]["offscreen_focusables"] == 0
+        and not item["overflow"].get("unownedCollisionSuspects", [])
+        and not item["overflow"].get("clippedTextSuspects", [])
         and not item["overflow"].get("smallSvgTextSuspects", [])
         and not item["overflow"].get("chartSizingSuspects", [])
         for item in viewports
@@ -194,6 +196,8 @@ def automated_score(case: dict[str, Any], static: dict[str, int], page: dict[str
     }
     total = round(sum(components.values()), 2)
     if any(item["overflow"]["horizontalOverflow"] for item in viewports):
+        total = min(total, 79)
+    if any(item["overflow"].get("unownedCollisionSuspects", []) or item["overflow"].get("clippedTextSuspects", []) for item in viewports):
         total = min(total, 79)
     return total, {"components": components, "evidence": evidence_detail}
 

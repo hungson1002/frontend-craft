@@ -137,15 +137,15 @@ const changes = [
   },
   {
     number: "06",
-    title: "Anti-slop editing",
-    copy: "When the first render feels generic, the skill subtracts unsupported effects before adding polish.",
+    title: "Evidence-led editing",
+    copy: "The skill removes decisions that are unsupported by the brief, product, brand, or user task.",
     className: "change-card change-card--compact",
   },
 ];
 
 const method = [
   ["Inspect", "Find the real task, evidence, constraints, and what must survive."],
-  ["Frame", "Choose one composition rule and one visual signature with a reason."],
+  ["Structure", "Set reading order, task hierarchy, responsive priority, and component boundaries before styling."],
   ["Build", "Use the project’s own stack, content, and resilient layout primitives."],
   ["Verify", "Render, measure, correct the highest-order defect, and stop."],
 ];

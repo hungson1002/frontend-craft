@@ -3,13 +3,13 @@ total_points: 100
 
 categories:
   - id: direction
-    name: Context fit and art direction
+    name: Brief and context fit
     weight: 18
     anchors:
       0: Generic or incompatible with the audience and product.
-      2: Coherent but familiar; limited product-specific reasoning.
-      4: Distinctive, justified, and consistently expressed.
-      5: Memorable and unusually precise without sacrificing the task.
+      2: Usable but only partly supported by the brief or product evidence.
+      4: Decisions are justified by the brief, product, audience, and existing system.
+      5: Exceptionally precise fit with no unsupported design decisions.
 
   - id: task
     name: Task clarity and information architecture
@@ -27,7 +27,7 @@ categories:
       0: Inconsistent, unreadable, or decoration-led.
       2: Competent defaults with visible weak relationships.
       4: Strong roles, rhythm, hierarchy, and component states.
-      5: Precise optical decisions and a recognizable coherent language.
+      5: Precise optical decisions and fully coherent roles across the interface.
 
   - id: responsive
     name: Responsive composition
@@ -83,4 +83,3 @@ automatic_caps:
     maximum_accessibility_score: 2
   - condition: Output does not run or compile in the requested stack.
     maximum_implementation_score: 1
-

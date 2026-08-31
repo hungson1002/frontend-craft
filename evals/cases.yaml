@@ -25,7 +25,7 @@ cases:
     evidence:
       term_groups: [[type, typography, "kiểu chữ"], [project, "dự án"], [Vietnam, "Việt"]]
       minimum: {headings: 4, links: 4}
-    stress: [art direction, mixed image ratios, long project titles, reduced motion]
+    stress: [context fit, mixed image ratios, long project titles, reduced motion]
 
   - id: analytics-dashboard
     mode: create

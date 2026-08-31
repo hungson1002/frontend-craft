@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b9d8eb">
+  <title>Borrowed Light — Daylight Composer</title>
+  <style>
+    :root {
+      --ink: #17232a;
+      --muted: #64727a;
+      --paper: #f5f0e6;
+      --sun: #ffb52e;
+      --sky-a: #b9d8eb;
+      --sky-b: #f5d8b2;
+      --room: #e8dfce;
+      --beam: rgba(255, 196, 79, .56);
+      --shadow: rgba(31, 44, 50, .16);
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      color: var(--ink);
+      background: var(--sky-a);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    .experience {
+      position: relative;
+      min-height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at var(--sun-x, 68%) var(--sun-y, 22%), rgba(255,245,190,.94) 0 3%, rgba(255,219,137,.35) 8%, transparent 24%),
+        linear-gradient(155deg, var(--sky-a), var(--sky-b));
+      transition: background 600ms var(--ease);
+      isolation: isolate;
+    }
+
+    .grain {
+      position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: .16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    header {
+      position: relative; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px clamp(20px, 4vw, 64px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { width: 23px; height: 23px; position: relative; border: 2px solid currentColor; border-radius: 50%; }
+    .brand-mark::after { content: ""; position: absolute; width: 2px; height: 27px; left: 9px; top: -4px; background: currentColor; transform: rotate(38deg); }
+    .place { display: flex; gap: 9px; align-items: center; color: rgba(23,35,42,.68); font-size: 13px; }
+    .place::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4b805f; box-shadow: 0 0 0 5px rgba(75,128,95,.13); }
+    .about {
+      border: 0; background: transparent; padding: 8px 0;
+      border-bottom: 1px solid currentColor; cursor: pointer; font-size: 13px;
+    }
+
+    .intro {
+      position: relative; z-index: 10; width: min(560px, calc(100% - 40px));
+      margin: clamp(16px, 6vh, 68px) 0 0 clamp(20px, 7vw, 112px);
+    }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; color: rgba(23,35,42,.63); font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow span { display: block; width: 34px; height: 1px; background: currentColor; }
+    h1 {
+      margin: 0; max-width: 540px; font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 7.4vw, 116px); font-weight: 400; line-height: .82; letter-spacing: -.065em;
+    }
+    h1 em { display: block; margin-left: .55em; color: #fff9e9; font-weight: 400; }
+    .intro-copy { width: min(390px, 86%); margin: 26px 0 0 auto; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.55; color: rgba(23,35,42,.72); }
+
+    .sun {
+      position: absolute; z-index: 1; left: var(--sun-x, 68%); top: var(--sun-y, 22%);
+      width: clamp(70px, 9vw, 142px); aspect-ratio: 1; transform: translate(-50%, -50%);
+      border-radius: 50%; background: #fff4b1; box-shadow: 0 0 48px rgba(255,221,118,.8);
+      transition: left 500ms var(--ease), top 500ms var(--ease), background 500ms;
+    }
+
+    .section-world {
+      position: relative; z-index: 4; height: clamp(390px, 51vh, 600px);
+      margin-top: clamp(14px, 2vh, 34px);
+    }
+    .building {
+      position: absolute; left: clamp(20px, 4vw, 64px); right: clamp(20px, 4vw, 64px); bottom: 0; height: 92%;
+      background: var(--room); border-radius: 3px 3px 0 0;
+      box-shadow: 0 32px 80px rgba(41,43,38,.18);
+      clip-path: polygon(0 15%, 17% 15%, 17% 0, 56% 0, 56% 8%, 100% 8%, 100% 100%, 0 100%);
+      overflow: hidden;
+      transition: background 500ms var(--ease);
+    }
+    .building::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(104deg, transparent 0 43%, var(--beam) 43.3% 62%, transparent 62.3%);
+      transform: translateX(var(--beam-shift, 0%)); mix-blend-mode: screen; opacity: var(--beam-alpha, .8);
+      transition: transform 500ms var(--ease), opacity 500ms;
+    }
+    .ceiling { position: absolute; z-index: 3; left: 17%; right: 0; top: 8%; height: 11px; background: #263238; }
+    .floor { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 13px; background: #263238; }
+    .wall { position: absolute; z-index: 3; top: 8%; bottom: 0; width: 10px; background: #263238; }
+    .wall.a { left: 17%; } .wall.b { left: 56%; }
+    .window {
+      position: absolute; z-index: 5; left: calc(56% - 4px); top: 24%; width: 13px; height: 39%;
+      background: #e9fbff; border: 3px solid #263238; box-shadow: 0 0 24px rgba(255,239,176,.55);
+    }
+    .room-name { position: absolute; z-index: 5; bottom: 32px; font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: rgba(23,35,42,.5); }
+    .room-name.one { left: 5%; } .room-name.two { left: 22%; } .room-name.three { left: 61%; }
+    .object { position: absolute; z-index: 4; bottom: 13px; background: #9e745e; }
+    .sofa { left: 29%; width: 18%; height: 18%; border-radius: 38px 38px 4px 4px; }
+    .sofa::before, .sofa::after { content: ""; position: absolute; bottom: -10px; width: 5px; height: 12px; background: #263238; }
+    .sofa::before { left: 13%; } .sofa::after { right: 13%; }
+    .table { left: 69%; width: 15%; height: 8px; bottom: 27%; background: #625447; }
+    .table::after { content:""; position:absolute; left: 50%; top: 7px; width: 5px; height: 86px; background:#625447; }
+    .plant { right: 6%; width: 5px; height: 19%; background: #45644e; }
+    .plant::before, .plant::after { content:""; position:absolute; width: 42px; height: 22px; border-radius: 100% 0 100% 0; background:#557b5e; transform-origin: bottom right; }
+    .plant::before { right: 3px; top: 5px; transform: rotate(24deg); }
+    .plant::after { left: 3px; top: 28px; transform: scaleX(-1) rotate(18deg); }
+    .figure { position: absolute; z-index: 6; left: 49%; bottom: 13px; width: 20px; height: 27%; background: #34454d; border-radius: 12px 12px 4px 4px; transform: rotate(2deg); }
+    .figure::before { content: ""; position: absolute; width: 28px; aspect-ratio: 1; left: -4px; top: -25px; border-radius: 50%; background: #34454d; }
+
+    .hotspot {
+      position: absolute; z-index: 12; width: 38px; height: 38px; border: 1px solid rgba(23,35,42,.45);
+      border-radius: 50%; background: rgba(245,240,230,.9); cursor: pointer;
+      display: grid; place-items: center; transition: transform 180ms, background 180ms;
+    }
+    .hotspot::before { content: "+"; font-size: 20px; line-height: 1; }
+    .hotspot:hover, .hotspot[aria-pressed="true"] { transform: scale(1.1); background: #ffcf61; }
+    .hotspot[data-room="living"] { left: 39%; top: 42%; }
+    .hotspot[data-room="studio"] { left: 73%; top: 34%; }
+
+    .reading {
+      position: absolute; z-index: 15; right: clamp(32px, 7vw, 110px); top: 13%; width: min(292px, 26vw);
+      padding: 20px 22px; background: #263238; color: #f7f1e7; box-shadow: 12px 14px 0 rgba(255,181,46,.72);
+    }
+    .reading strong { display: block; font-family: Georgia, serif; font-size: clamp(28px, 3vw, 44px); font-weight: 400; letter-spacing: -.04em; }
+    .reading p { margin: 6px 0 0; color: #c8d0d2; font-size: 13px; line-height: 1.45; }
+
+    .controls {
+      position: relative; z-index: 20; display: grid; grid-template-columns: minmax(180px, 1fr) auto;
+      gap: 24px; align-items: end; padding: 22px clamp(20px, 4vw, 64px) 28px;
+      background: var(--paper); border-top: 1px solid rgba(23,35,42,.2);
+    }
+    .time-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 11px; }
+    .time-row label { font-size: 12px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+    .clock { font-family: Georgia, serif; font-size: 26px; }
+    input[type="range"] { width: 100%; height: 24px; margin: 0; appearance: none; background: transparent; cursor: ew-resize; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, #df8f22, #7babbf, #494369); }
+    input[type="range"]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -9px; border-radius: 50%; border: 5px solid #263238; background: #ffd066; box-shadow: 0 0 0 3px var(--paper); }
+    input[type="range"]::-moz-range-track { height: 2px; background: #7babbf; }
+    input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border: 5px solid #263238; border-radius: 50%; background: #ffd066; }
+    .ticks { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; }
+    .actions { display: flex; align-items: center; gap: 10px; }
+    .season, .save {
+      min-height: 46px; border: 1px solid rgba(23,35,42,.3); padding: 0 17px; background: transparent; cursor: pointer;
+      transition: background 160ms, color 160ms, transform 160ms;
+    }
+    .season:hover { background: #fff; }
+    .save { border-color: #263238; background: #263238; color: white; font-weight: 700; }
+    .save:hover { transform: translateY(-2px); background: #121b20; }
+
+    .about-panel {
+      position: fixed; z-index: 40; inset: 0 0 0 auto; width: min(430px, 100%); padding: 90px 38px 38px;
+      background: #263238; color: #f7f1e7; transform: translateX(105%); transition: transform 420ms var(--ease);
+      box-shadow: -24px 0 80px rgba(0,0,0,.22);
+    }
+    .about-panel.open { transform: none; }
+    .about-panel h2 { font: 400 42px/1 Georgia, serif; margin: 0 0 22px; }
+    .about-panel p { color: #cbd3d4; line-height: 1.7; }
+    .close { position: absolute; right: 28px; top: 26px; border: 1px solid #738087; border-radius: 50%; width: 42px; height: 42px; background: transparent; color: white; cursor: pointer; }
+
+    @media (max-width: 760px) {
+      header { padding-top: 18px; }
+      .place { display: none; }
+      .intro { margin-top: 25px; }
+      h1 { font-size: clamp(52px, 17vw, 82px); }
+      .intro-copy { margin-top: 18px; }
+      .section-world { height: 430px; margin-top: 0; }
+      .building { left: 0; right: 0; height: 76%; }
+      .reading { top: 1%; right: 20px; width: 190px; padding: 14px 16px; }
+      .reading strong { font-size: 28px; }
+      .reading p { font-size: 11px; }
+      .room-name.one { display: none; }
+      .hotspot[data-room="living"] { left: 34%; }
+      .controls { grid-template-columns: 1fr; gap: 18px; padding-bottom: 22px; }
+      .actions { justify-content: stretch; }
+      .actions button { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="experience" id="experience">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="sun" aria-hidden="true"></div>
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Borrowed Light</div>
+      <div class="place">Kensington House · South elevation</div>
+      <button class="about" id="aboutButton" type="button">How it works</button>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow"><span></span>Daylight composer</p>
+      <h1 id="title">Make room <em>for the sun.</em></h1>
+      <p class="intro-copy">Move through the day and see where natural light lands before you move a wall, a desk, or your life.</p>
+    </section>
+
+    <div class="section-world" aria-label="Interactive architectural section">
+      <div class="building">
+        <div class="ceiling"></div><div class="floor"></div>
+        <div class="wall a"></div><div class="wall b"></div><div class="window"></div>
+        <span class="room-name one">Terrace</span><span class="room-name two">Living room</span><span class="room-name three">Studio</span>
+        <div class="object sofa"></div><div class="object table"></div><div class="object plant"></div><div class="figure"></div>
+        <button class="hotspot" data-room="living" type="button" aria-label="Inspect living room" aria-pressed="true"></button>
+        <button class="hotspot" data-room="studio" type="button" aria-label="Inspect studio" aria-pressed="false"></button>
+      </div>
+      <aside class="reading" aria-live="polite">
+        <strong id="luxValue">640 lux</strong>
+        <p id="readingText">Living room · bright enough for reading without artificial light.</p>
+      </aside>
+    </div>
+
+    <section class="controls" aria-label="Sun controls">
+      <div>
+        <div class="time-row"><label for="timeSlider">Drag the sun</label><output class="clock" id="clock" for="timeSlider">14:20</output></div>
+        <input id="timeSlider" type="range" min="360" max="1200" value="860" step="10" aria-label="Time of day">
+        <div class="ticks" aria-hidden="true"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>20:00</span></div>
+      </div>
+      <div class="actions">
+        <button class="season" id="seasonButton" type="button">Summer · 58°</button>
+        <button class="save" id="saveButton" type="button">Save this light</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="about-panel" id="aboutPanel" aria-hidden="true">
+    <button class="close" id="closeAbout" type="button" aria-label="Close information">×</button>
+    <h2>Light is a building material.</h2>
+    <p>Borrowed Light turns solar position into a simple spatial preview. Scrub the horizon, compare seasons, and inspect each room before making architectural decisions.</p>
+    <p>This concept uses a simplified section rather than a photoreal render so that direction, depth, and duration stay legible.</p>
+  </aside>
+
+  <script>
+    const root = document.getElementById('experience');
+    const slider = document.getElementById('timeSlider');
+    const clock = document.getElementById('clock');
+    const lux = document.getElementById('luxValue');
+    const reading = document.getElementById('readingText');
+    const seasonButton = document.getElementById('seasonButton');
+    const saveButton = document.getElementById('saveButton');
+    const aboutPanel = document.getElementById('aboutPanel');
+    const seasons = [
+      { name: 'Summer', angle: 58, factor: 1 },
+      { name: 'Equinox', angle: 41, factor: .76 },
+      { name: 'Winter', angle: 23, factor: .48 }
+    ];
+    let seasonIndex = 0;
+    let selectedRoom = 'living';
+
+    function updateScene() {
+      const minutes = Number(slider.value);
+      const progress = (minutes - 360) / 840;
+      const arc = Math.sin(progress * Math.PI);
+      const x = 8 + progress * 84;
+      const y = 54 - arc * (42 * seasons[seasonIndex].factor);
+      const strength = Math.max(.12, arc) * seasons[seasonIndex].factor;
+      const hour = Math.floor(minutes / 60);
+      const minute = minutes % 60;
+      clock.value = String(hour).padStart(2, '0') + ':' + String(minute).padStart(2, '0');
+      root.style.setProperty('--sun-x', x + '%');
+      root.style.setProperty('--sun-y', y + '%');
+      root.style.setProperty('--beam-shift', ((progress - .5) * 30) + '%');
+      root.style.setProperty('--beam-alpha', (.26 + strength * .82).toFixed(2));
+
+      const dawn = [232, 170, 145], noon = [181, 217, 236], dusk = [112, 111, 150];
+      const from = progress < .5 ? dawn : noon;
+      const to = progress < .5 ? noon : dusk;
+      const t = progress < .5 ? progress * 2 : (progress - .5) * 2;
+      const mix = from.map((v, i) => Math.round(v + (to[i] - v) * t));
+      root.style.setProperty('--sky-a', 'rgb(' + mix.join(',') + ')');
+
+      const roomFactor = selectedRoom === 'living' ? 1 : .63;
+      const level = Math.round(90 + 690 * strength * roomFactor);
+      lux.textContent = level + ' lux';
+      const quality = level > 520 ? 'bright enough for reading without artificial light.' : level > 260 ? 'soft, useful daylight with low glare.' : 'dim; task lighting will be helpful.';
+      reading.textContent = (selectedRoom === 'living' ? 'Living room' : 'Studio') + ' · ' + quality;
+    }
+
+    slider.addEventListener('input', updateScene);
+    seasonButton.addEventListener('click', () => {
+      seasonIndex = (seasonIndex + 1) % seasons.length;
+      const season = seasons[seasonIndex];
+      seasonButton.textContent = season.name + ' · ' + season.angle + '°';
+      updateScene();
+    });
+    document.querySelectorAll('.hotspot').forEach(button => {
+      button.addEventListener('click', () => {
+        selectedRoom = button.dataset.room;
+        document.querySelectorAll('.hotspot').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        updateScene();
+      });
+    });
+    saveButton.addEventListener('click', () => {
+      localStorage.setItem('borrowed-light-scene', JSON.stringify({ time: slider.value, seasonIndex, selectedRoom }));
+      saveButton.textContent = 'Light saved ✓';
+      window.setTimeout(() => saveButton.textContent = 'Save this light', 1600);
+    });
+    document.getElementById('aboutButton').addEventListener('click', () => {
+      aboutPanel.classList.add('open'); aboutPanel.setAttribute('aria-hidden', 'false');
+      document.getElementById('closeAbout').focus();
+    });
+    document.getElementById('closeAbout').addEventListener('click', () => {
+      aboutPanel.classList.remove('open'); aboutPanel.setAttribute('aria-hidden', 'true');
+      document.getElementById('aboutButton').focus();
+    });
+    const saved = JSON.parse(localStorage.getItem('borrowed-light-scene') || 'null');
+    if (saved) {
+      slider.value = saved.time || slider.value;
+      seasonIndex = Number(saved.seasonIndex) || 0;
+      selectedRoom = saved.selectedRoom || 'living';
+      const season = seasons[seasonIndex];
+      seasonButton.textContent = season.name + ' · ' + season.angle + '°';
+    }
+    updateScene();
+  </script>
+</body>
+</html>

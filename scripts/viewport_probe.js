@@ -31,6 +31,26 @@
     classes: [...element.classList].slice(0, 4),
   });
 
+  const isHiddenFromUsers = (element) =>
+    element.closest("[aria-hidden='true'], [hidden], [inert]") !== null;
+
+  const meaningfulSelector = [
+    "a[href]", "button", "input", "select", "textarea", "label",
+    "h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "dt", "dd",
+    "[role='button']", "[role='link']", "[role='tab']", "[aria-live]",
+  ].join(",");
+
+  const meaningfulElements = [...document.querySelectorAll(meaningfulSelector)]
+    .map((element) => ({ element, rect: element.getBoundingClientRect(), style: getComputedStyle(element) }))
+    .filter(({ element, rect, style }) =>
+      !isHiddenFromUsers(element) &&
+      style.display !== "none" &&
+      style.visibility !== "hidden" &&
+      Number.parseFloat(style.opacity) > 0.01 &&
+      rect.width > 4 &&
+      rect.height > 4
+    );
+
   const pageRegions = [...document.querySelectorAll("body > header, body > footer, main > header, main > section, main > footer")]
     .map((element) => {
       const rect = element.getBoundingClientRect();
@@ -84,6 +104,78 @@
     }
     if (collisionSuspects.length >= 30) break;
   }
+
+  const unownedCollisionSuspects = [];
+  for (let first = 0; first < meaningfulElements.length; first += 1) {
+    for (let second = first + 1; second < meaningfulElements.length; second += 1) {
+      const a = meaningfulElements[first];
+      const b = meaningfulElements[second];
+      if (a.element.contains(b.element) || b.element.contains(a.element)) continue;
+      if (a.element.hasAttribute("data-probe-ignore-collision") || b.element.hasAttribute("data-probe-ignore-collision")) continue;
+
+      const aOwner = a.element.closest("[data-overlap-owner]");
+      const bOwner = b.element.closest("[data-overlap-owner]");
+      if (aOwner && aOwner === bOwner) continue;
+
+      const horizontal = Math.min(a.rect.right, b.rect.right) - Math.max(a.rect.left, b.rect.left);
+      const vertical = Math.min(a.rect.bottom, b.rect.bottom) - Math.max(a.rect.top, b.rect.top);
+      if (horizontal <= 3 || vertical <= 3) continue;
+
+      const overlapArea = horizontal * vertical;
+      const smallerArea = Math.min(a.rect.width * a.rect.height, b.rect.width * b.rect.height);
+      const overlapShare = smallerArea > 0 ? overlapArea / smallerArea : 0;
+      if (overlapShare < 0.08) continue;
+
+      unownedCollisionSuspects.push({
+        first: describe(a.element),
+        second: describe(b.element),
+        overlapWidth: Math.round(horizontal),
+        overlapHeight: Math.round(vertical),
+        overlapShare: Math.round(overlapShare * 100) / 100,
+      });
+      if (unownedCollisionSuspects.length >= 30) break;
+    }
+    if (unownedCollisionSuspects.length >= 30) break;
+  }
+
+  const clippedTextSuspects = meaningfulElements
+    .map(({ element, rect, style }) => {
+      const reasons = [];
+      if (
+        (element.scrollWidth > element.clientWidth + 2 || element.scrollHeight > element.clientHeight + 2) &&
+        (
+          ["hidden", "clip", "auto", "scroll"].includes(style.overflow) ||
+          ["hidden", "clip"].includes(style.overflowX) ||
+          ["hidden", "clip"].includes(style.overflowY)
+        )
+      ) reasons.push("self-clipped");
+
+      let clippingAncestor = element.parentElement;
+      while (clippingAncestor && clippingAncestor !== document.documentElement) {
+        const ancestorStyle = getComputedStyle(clippingAncestor);
+        const clipsX = ["hidden", "clip", "auto", "scroll"].includes(ancestorStyle.overflowX);
+        const clipsY = ["hidden", "clip", "auto", "scroll"].includes(ancestorStyle.overflowY);
+        if (clipsX || clipsY) {
+          const ancestorRect = clippingAncestor.getBoundingClientRect();
+          if (clipsX && (rect.left < ancestorRect.left - 2 || rect.right > ancestorRect.right + 2)) reasons.push("ancestor-clips-x");
+          if (clipsY && (rect.top < ancestorRect.top - 2 || rect.bottom > ancestorRect.bottom + 2)) reasons.push("ancestor-clips-y");
+          if (reasons.length > 0) break;
+        }
+        clippingAncestor = clippingAncestor.parentElement;
+      }
+
+      return { element, rect, reasons, clippingAncestor };
+    })
+    .filter(({ reasons }) => reasons.length > 0)
+    .map(({ element, rect, reasons, clippingAncestor }) => ({
+      ...describe(element),
+      text: element.textContent.trim().slice(0, 100),
+      reasons: [...new Set(reasons)],
+      width: Math.round(rect.width),
+      height: Math.round(rect.height),
+      clippingAncestor: clippingAncestor ? describe(clippingAncestor) : null,
+    }))
+    .slice(0, 30);
 
   const hiddenContentSuspects = [...document.querySelectorAll("main section, main article, main form, main [role='region'], main [class*='reveal']")]
     .map((element) => ({ element, rect: element.getBoundingClientRect(), style: getComputedStyle(element) }))
@@ -207,6 +299,8 @@
     })),
     boundedContainerMisalignments,
     collisionSuspects,
+    unownedCollisionSuspects,
+    clippedTextSuspects,
     hiddenContentSuspects,
     imagesInspected: visibleImages.length,
     imageSizingSuspects,
