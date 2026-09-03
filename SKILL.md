@@ -73,6 +73,31 @@ Write a private one-sentence provenance test: **“This interface could only bel
 
 For a repository containing prior visual experiments, inspect enough of them to avoid repeating their dominant layout, type hierarchy, palette logic, signature ornament, and interaction model. A new example must differ on at least three of those five axes unless continuity is explicitly requested.
 
+### Calibrate quality without copying style
+
+When visual quality is central, establish a source of calibration before coding. Prefer user references and existing brand work. Otherwise, when browsing is available, inspect two or three relevant production interfaces from the same product class. Extract relationships rather than tokens:
+
+- what owns the first three seconds;
+- how type, imagery, controls, and negative space divide the frame;
+- where density changes and why;
+- what evidence makes the claim credible;
+- which transition or interaction carries continuity.
+
+Do not average references into a mood board and do not reproduce their recognizable composition. Choose one relationship to lead and one to support, then rebuild them from the current product's content. A reference that is attractive but incompatible with the task, mobile layout, reduced motion, or real content is inspiration, not a design contract.
+
+If browsing or rendering is unavailable, do not compensate with fashionable defaults. Work from the product evidence and label visual confidence honestly.
+
+### Spend novelty deliberately
+
+Novelty is a budget, not a score:
+
+- For high-stress, regulated, destructive, or accessibility-critical flows, keep interaction conventions familiar. Put distinction into consequence preview, recovery, spatial clarity, or a precise data relationship.
+- For daily tools, commerce, dashboards, and multi-step flows, use at most one task-native interaction or state transition as the signature.
+- For landing pages, portfolios, campaigns, and cultural work, allow one assertive compositional signature and one behavioral extension of the same idea.
+- For experimental experiences where exploration is the product, stronger spatial or motion systems are allowed, while orientation, escape, semantic access, mobile, performance, and reduced-motion fallbacks remain mandatory.
+
+Give each viewport one visual owner. A second unusual device must extend the same idea rather than compete with it. Put peak density in one region and give adjacent regions enough quiet to restore hierarchy. If the opening, process, gallery, and footer each try to be the memorable moment, choose the one that best proves the product and quiet the rest.
+
 ### Build visual character from the chosen concept
 
 Character is the cumulative relationship between scale, proportion, rhythm, alignment, type, color, imagery, shape, depth, and motion. It is not a required gimmick.
@@ -87,6 +112,14 @@ Character is the cumulative relationship between scale, proportion, rhythm, alig
 - Motion must explain continuity, hierarchy, feedback, spatial change, or subject behavior. Cursor following, parallax, physics, scroll pinning, and 3D are absent unless the product relationship needs them.
 
 Without a brand or reference, do not default to either fashionable spectacle or sterile neutrality. Make a confident decision from the subject's raw material, then judge the render rather than defending the rationale.
+
+### Design the words and assets
+
+- Use final or representative content before tuning the composition. Never use lorem ipsum or vague agency copy as structural evidence.
+- Write from the user's side of the screen. Use concrete nouns and active verbs; keep an action's name consistent through control, loading, success, and recovery.
+- Let labels identify, captions explain, and actions state the next step. Do not make one string perform all three jobs.
+- Inspect available images, logos, illustrations, icons, and data before inventing decoration. Crop around the subject and design around the crop; do not drop an arbitrary asset into leftover space.
+- If no suitable image exists, prefer a code-native product artifact, diagram, typographic composition, or purposeful generated asset over generic stock imagery or abstract gradient filler.
 
 ## Workflow
 
@@ -180,6 +213,10 @@ Do not equate technical cleanliness with beauty. A visually important result is 
 
 If any two are weak, revise the composition. If the weakness survives one focused correction, replace the concept rather than polishing its surface.
 
+### Subtraction pass
+
+After the first render, name every visible design move beyond required content and controls. Mark the single move carrying the concept. Remove, merge, or quiet the strongest unmarked move before adding polish. Inspect without animation and at thumbnail scale: if the composition only becomes convincing while effects are running, return to structure.
+
 ### Mobile
 
 - Does mobile preserve the task, hierarchy, and character?
@@ -205,10 +242,10 @@ For standalone or rendered HTML, run once:
 python <frontend-craft-directory>/scripts/audit_frontend.py <file-or-directory> --fail-on warning
 ```
 
-Run `scripts/viewport_probe.js` at inspected widths. Zero unresolved `overflowingElements`, `unownedCollisionSuspects`, and `clippedTextSuspects` is required. Also investigate image sizing, tiny rendered SVG text, collapsed chart tracks, and container misalignment.
+Run `scripts/viewport_probe.js` inside the rendered browser page at inspected widths; it is a browser probe, not a standalone Node command. Zero unresolved `overflowingElements`, `unownedCollisionSuspects`, and `clippedTextSuspects` is required. Also investigate image sizing, tiny rendered SVG text, collapsed chart tracks, and container misalignment.
 
 Exercise pointer, touch-equivalent, and keyboard paths; non-default and boundary range/filter values; 200% zoom; long content; reduced motion; and each distinct action verb.
 
-If no browser rendering path works, label the result an incomplete draft. Do not claim it is beautiful, polished, responsive, accessible, or visually accepted from source alone.
+For delivery, report only the viewports, interaction paths, state variants, and checks actually exercised. If no browser rendering path works, label the result an incomplete draft. Do not claim it is beautiful, polished, responsive, accessible, or visually accepted from source alone.
 
 Stop when the requested task, preserved inventory, required states, geometry gates, and rendered craft checks pass.
