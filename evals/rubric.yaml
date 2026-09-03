@@ -77,7 +77,13 @@ categories:
 automatic_caps:
   - condition: Core task cannot be completed.
     maximum_total: 49
+  - condition: The rendered interface is not recognizable as the requested product category, era, platform, or explicit visual world without relying on explanatory copy.
+    maximum_direction_score: 2
+  - condition: The direction reuses a prominent motif cluster from unrelated recent work without support from the brief.
+    maximum_direction_score: 2
   - condition: Document-level horizontal overflow at a required viewport.
+    maximum_responsive_score: 2
+  - condition: An unintentional collision, clipping, or stacking-order failure obscures text, controls, focus, or selected content in any required interaction state.
     maximum_responsive_score: 2
   - condition: Core task cannot be completed by keyboard.
     maximum_accessibility_score: 2

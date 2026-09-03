@@ -53,6 +53,20 @@ Resolve decisions in this order:
 
 Never reverse this order to satisfy a trend. Words such as modern, premium, bold, clean, creative, or beautiful express a quality bar, not a style family.
 
+## Brief fidelity gate
+
+Before exploring a visual direction, classify the brief into:
+
+- **Non-negotiable identity:** product category, named era or culture, required content, core interactions, brand assets, explicit style constraints, and prohibited choices.
+- **Interpretive qualities:** mood, prestige, playfulness, futurism, minimalism, intensity, and other qualities with several valid visual expressions.
+- **Optional mechanisms:** libraries, effects, layout suggestions, or embellishments the user permits but does not require.
+
+Preserve that priority. Creativity operates inside the non-negotiables; it does not replace them. A concept fails immediately when originality weakens product recognition, period accuracy, task clarity, or an explicit constraint.
+
+For a named historical, cultural, platform, or genre reference, identify the observable construction rules that make it recognizable: chrome, materials, type behavior, density, proportions, navigation, controls, imagery, and interaction conventions. Do not reduce the reference to a palette or decorative filter. Apply contemporary accessibility and resilience without erasing the requested identity.
+
+Run a copy-free recognition test before implementation and after rendering: if titles, labels, and explanatory copy disappeared, would a relevant viewer still recognize the requested product category and visual world? If not, return to direction before adding novelty.
+
 ## Creative engine
 
 ### Find the raw material
@@ -82,6 +96,8 @@ Concepts must differ in information relationship or interaction, not merely pale
 
 Before implementation, audit the chosen concept against the project's existing examples and the model's common frontend defaults. The purpose is not novelty for its own sake; it is to prevent an unrelated visual formula from being mistaken for product character.
 
+Originality is subordinate to the brief fidelity gate. Never distort a required era, platform, product behavior, or recognizable convention merely to differ from prior work.
+
 Treat these as warning signals when they were not requested or derived from real content:
 
 - oversized serif headline plus tiny tracked uppercase labels;
@@ -97,6 +113,14 @@ One such device may be appropriate. If the concept depends on several of them wi
 Write a private one-sentence provenance test: **“This interface could only belong to this product because…”** The sentence must point to a real task, object, content relationship, or interaction. If it points mainly to typography, palette, mood, or effects, exploration is not finished.
 
 For a repository containing prior visual experiments, inspect enough of them to avoid repeating their dominant layout, type hierarchy, palette logic, signature ornament, and interaction model. A new example must differ on at least three of those five axes unless continuity is explicitly requested.
+
+### Motif repetition gate
+
+Maintain a private motif ledger for the current direction and any recent examples visible in the repository. Track only observable choices: light/dark material, type category, accent behavior, boundary treatment, shape family, layout silhouette, image role, signature ornament, and motion model.
+
+Common clusters include dark canvas + mono labels + fluorescent accent + hairlines + flat cards + technical grid, or cream canvas + display serif + oversized headline + archival captions + rounded panels. No cluster is forbidden. It becomes a house style when reused without brief evidence.
+
+If the proposed direction shares three or more prominent motifs with recent unrelated work, replace at least two at the structural or material level unless the current brief explicitly requires them. Changing hue, corner radius, label copy, or line thickness does not count. A required motif, such as connection lines in a node editor, does not justify adding related decoration such as rail borders, crosshairs, mono metadata, or neon dividers.
 
 ### Calibrate quality without copying style
 
@@ -151,12 +175,13 @@ Without a brand or reference, do not default to either fashionable spectacle or 
 1. **Read:** page kind, audience, primary task, required content, constraints, references, stack, and success state.
 2. **Inventory:** on redesign, record routes, labels, controls, options, states, data, assets, and behaviors that must survive.
 3. **Structure:** set reading order, action hierarchy, content relationships, component boundaries, and responsive priority in grayscale.
-4. **Explore:** form structural concepts when visual quality matters; choose one and commit.
-5. **Differentiate:** apply the originality gate and record why the result belongs to this product rather than to a generic design showcase.
-6. **Systemize:** define only the type, color, spacing, container, shape, image, depth, and motion roles the chosen concept needs.
-7. **Prototype:** implement the real task and a small deterministic state model before decorative finish.
-8. **Craft:** tune proportion, optical alignment, rhythm, copy, states, transitions, and material consistency in the actual render.
-9. **Verify:** inspect required viewports and interactions; correct the highest-order defect and recheck affected views.
+4. **Constrain:** apply the brief fidelity gate and record the non-negotiable recognition cues.
+5. **Explore:** form structural concepts when visual quality matters; choose one and commit.
+6. **Differentiate:** apply the originality and motif repetition gates; record why the result belongs to this product without departing from its required identity.
+7. **Systemize:** define only the type, color, spacing, container, shape, image, depth, and motion roles the chosen concept needs.
+8. **Prototype:** implement the real task and a small deterministic state model before decorative finish.
+9. **Craft:** tune proportion, optical alignment, rhythm, copy, states, transitions, and material consistency in the actual render.
+10. **Verify:** inspect required viewports and interactions; correct the highest-order defect and recheck affected views.
 
 For visually important work, use four focused lenses instead of one vague polish pass:
 
@@ -166,6 +191,53 @@ For visually important work, use four focused lenses instead of one vague polish
 4. **Polish:** tune optical alignment, type rhythm, color relationships, transitions, and material finish only after the first three hold.
 
 Do not solve a Shape failure with Polish or a Harden failure with visual decoration.
+
+## Geometry and overlap contract
+
+Creative composition does not waive spatial correctness. Before styling an asymmetric, layered, absolute, sticky, transformed, 3D, or animated region, define its geometry in the initial state and every meaningful interactive state.
+
+Geometry planning is invisible scaffolding, not a visual style. Occupancy maps, alignment rails, bounding regions, stacking plans, responsive grids, and relationship diagrams stay internal unless users need to perceive or manipulate them. Do not turn planning artifacts into borders, hairlines, dot grids, crosshairs, panels, labels, or connector decoration by default.
+
+Render a relationship only when it communicates product content, state, navigation, or an affordance. When a visible line is required, such as a graph edge or canvas connection, let that line carry the relationship; do not echo it across unrelated card edges, headers, minimaps, and section dividers merely for consistency. Visual coherence comes from proportion and behavior as much as repeated marks.
+
+### Occupancy map
+
+At each target viewport, assign every major element a primary region: content, interaction, navigation, decoration, or transition. Confirm that its maximum realistic bounds fit that region after text wrapping, font loading, zoom, and state changes. Two elements may share a region only through an explicit overlap contract.
+
+An overlap is intentional only when all are true:
+
+- one owning container controls both elements;
+- foreground and background order are named and stable;
+- the obscured area is chosen, not incidental;
+- no essential text, control, focus ring, selected value, or meaning is hidden;
+- the relationship survives long content and intermediate widths;
+- mobile, reduced-motion, and no-hover states have a deliberate equivalent.
+
+Mark the owning container with `data-overlap-owner`. This records intent but never suppresses collision inspection. If these conditions cannot be stated, keep the elements in normal flow or allocate separate grid regions.
+
+### Stateful layering
+
+For components that move, expand, flip, reorder, or spawn content, specify the layer order and destination for every state: resting, hovered/focused, active, selected, exiting, and completed.
+
+- DOM order, visual order, and stacking order must agree with the interaction narrative.
+- Later selections must not appear behind earlier selections unless chronological occlusion is the explicit concept and all selected identities remain readable.
+- Transformed elements create stacking contexts; inspect them rather than assuming `z-index` on a descendant can escape.
+- Reserve destination space before motion begins. Do not let animated items collide with prose or controls while traveling.
+- When several items leave a shared stack, move them into dedicated slots or compute deterministic non-colliding positions from selection order.
+- Focused and actively manipulated items belong above decorative and resting siblings, while overlays and navigation retain their documented system layers.
+
+### Geometry state matrix
+
+Rendered verification must cover the smallest and largest supported viewport plus relevant intermediate widths, at minimum in these states:
+
+1. initial or empty;
+2. first interaction;
+3. densest valid state or maximum selection;
+4. completion/result;
+5. reset, error, or interrupted transition when applicable;
+6. long localized copy, 200% zoom, and reduced motion.
+
+At each state, inspect sibling collisions, clipping, stacking order, focus visibility, reserved space, and document overflow. A composition that passes only its initial screenshot is structurally unfinished.
 
 ## Product correctness
 
