@@ -7,6 +7,20 @@ description: Create, redesign, review, or polish frontend interfaces with brief-
 
 Create interfaces that are useful, visually resolved, and particular to the current product. This skill has no house style. It must neither imitate another frontend skill nor retreat into an unstyled engineering wireframe.
 
+## Independence and learning boundary
+
+This skill is method-driven, not descended from a visual preset. Do not load, imitate, or treat Anthropic's `frontend-design` skill as an art-direction authority. Do not reproduce its recognizable defaults, example compositions, copy voice, palette habits, or decorative vocabulary. If it is present in the environment, its existence is irrelevant unless the user explicitly invokes it; even then, keep `frontend-craft` decisions and provenance separate.
+
+Learn from other design resources only at the level of transferable practice:
+
+- brief inference and anti-default discipline from [Taste Skill](https://github.com/Leonxlnx/taste-skill);
+- searchable UX knowledge and stack-aware guidance from [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill);
+- product/brand distinction, shaping, critique, hardening, and focused polish from [Impeccable](https://github.com/pbakaus/impeccable);
+- accessibility requirements from W3C/WAI, platform behavior from MDN, and component guidance from the official design system or framework in use;
+- composition, typography, art direction, interaction, and motion principles demonstrated by relevant professional work, evaluated critically rather than copied.
+
+These sources may improve questions, checks, vocabulary, or implementation technique. They must not supply a house style. Never transplant a source's font list, palette, page skeleton, anti-pattern catalog, demo copy, or signature effect into the output. Prefer primary and official sources; when current external knowledge would materially affect a decision and browsing is available, verify it rather than relying on remembered popularity.
+
 ## Modes
 
 - **Create:** explore, choose, and implement a new interface.
@@ -15,6 +29,17 @@ Create interfaces that are useful, visually resolved, and particular to the curr
 - **Polish:** improve an already-correct surface without expanding scope.
 
 Proceed when the mode is clear. Ask one question only when a missing product or visual choice would materially change the result.
+
+## Surface register
+
+Classify the surface before choosing how expressive it may be:
+
+- **Persuade:** landing, campaign, launch, portfolio. Design may lead, but claims require real proof and conversion remains legible.
+- **Operate:** application, dashboard, commerce, form, admin. The task leads; familiarity, state coverage, and speed outrank spectacle.
+- **Read:** documentation, editorial, knowledge surface. Structure, wayfinding, typography, and sustained comprehension lead.
+- **Experience:** interactive story, exhibition, playful exploration. Spatial and motion systems may lead while orientation, escape, semantic access, and fallbacks remain intact.
+
+Mixed surfaces choose one primary register per route. Do not apply landing-page theatrics to an operating surface or product-dashboard density to a persuasive story.
 
 ## Evidence order
 
@@ -132,6 +157,15 @@ Without a brand or reference, do not default to either fashionable spectacle or 
 7. **Prototype:** implement the real task and a small deterministic state model before decorative finish.
 8. **Craft:** tune proportion, optical alignment, rhythm, copy, states, transitions, and material consistency in the actual render.
 9. **Verify:** inspect required viewports and interactions; correct the highest-order defect and recheck affected views.
+
+For visually important work, use four focused lenses instead of one vague polish pass:
+
+1. **Shape:** confirm audience, task, evidence, silhouette, reading order, and signature relationship before detail.
+2. **Critique:** judge hierarchy, clarity, credibility, emotional fit, and resemblance to generic templates in the render.
+3. **Harden:** stress content, states, accessibility, responsiveness, performance, interruption, and failure recovery.
+4. **Polish:** tune optical alignment, type rhythm, color relationships, transitions, and material finish only after the first three hold.
+
+Do not solve a Shape failure with Polish or a Harden failure with visual decoration.
 
 ## Product correctness
 
