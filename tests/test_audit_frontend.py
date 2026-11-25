@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -62,7 +64,15 @@ class AuditFrontendTests(unittest.TestCase):
             findings = audit_file(write_fixture(Path(raw), "broken.html", html))
         codes = {item.code for item in findings}
         self.assertTrue(
-            {"missing-lang", "missing-viewport", "duplicate-id", "heading-level-jump", "unlabelled-control", "missing-image-alt", "unnamed-button"}.issubset(codes)
+            {
+                "missing-lang",
+                "missing-viewport",
+                "duplicate-id",
+                "heading-level-jump",
+                "unlabelled-control",
+                "missing-image-alt",
+                "unnamed-button",
+            }.issubset(codes)
         )
 
     def test_reports_motion_without_reduced_motion(self) -> None:
@@ -81,7 +91,7 @@ class AuditFrontendTests(unittest.TestCase):
         self.assertIn("transition-all", codes)
 
     def test_reports_inline_javascript_syntax_error_when_node_is_available(self) -> None:
-        if not __import__("shutil").which("node"):
+        if not shutil.which("node"):
             self.skipTest("Node.js is not installed")
         html = """<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width"></head><body><main></main><script>const broken = ;</script></body></html>"""
         with tempfile.TemporaryDirectory() as raw:
@@ -97,6 +107,64 @@ class AuditFrontendTests(unittest.TestCase):
             write_fixture(dependency, "index.html", "<main></main>")
             files = iter_html_files([str(root)])
         self.assertEqual(1, len(files))
+
+    def test_reports_low_contrast_pair(self) -> None:
+        html = """<!doctype html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>.muted { color: #8A8A8A; background: #FFFFFF; font-size: 15px; }</style>
+</head>
+<body><main><h1>Contrast</h1><p class="muted">Low contrast</p></main></body>
+</html>"""
+        with tempfile.TemporaryDirectory() as raw:
+            findings = audit_file(write_fixture(Path(raw), "contrast.html", html))
+        contrast = [item for item in findings if item.code == "low-contrast-pair"]
+        self.assertEqual(1, len(contrast))
+        self.assertEqual("error", contrast[0].severity)
+        self.assertIn("3.45", contrast[0].message)
+
+    def test_accepts_passing_contrast_pair(self) -> None:
+        html = """<!doctype html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>.muted { color: #5F5A50; background: #FAFAF9; font-size: 15px; }</style>
+</head>
+<body><main><h1>Contrast</h1><p class="muted">Readable</p></main></body>
+</html>"""
+        with tempfile.TemporaryDirectory() as raw:
+            findings = audit_file(write_fixture(Path(raw), "contrast-ok.html", html))
+        self.assertNotIn("low-contrast-pair", {item.code for item in findings})
+
+    def test_reports_tiny_font_size_without_background(self) -> None:
+        html = """<!doctype html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>.caption { font-size: 10px; }</style>
+</head>
+<body><main><h1>Tiny</h1><p class="caption">Small print</p></main></body>
+</html>"""
+        with tempfile.TemporaryDirectory() as raw:
+            findings = audit_file(write_fixture(Path(raw), "tiny.html", html))
+        self.assertIn("tiny-font-size", {item.code for item in findings})
+
+    def test_render_audit_and_viewport_probes_parse(self) -> None:
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js is not installed")
+        for script_name in ("render_audit.js", "viewport_probe.js"):
+            probe = ROOT / "scripts" / script_name
+            self.assertTrue(probe.is_file(), f"Missing {script_name}")
+            process = subprocess.run([node, "--check", str(probe)], capture_output=True, text=True)
+            self.assertEqual(0, process.returncode, process.stderr)
+
+    def test_skill_references_exist(self) -> None:
+        skill_text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        for ref in ("design-data.md", "micro-craft.md", "moves.md", "slop-rules.md"):
+            self.assertTrue((ROOT / "references" / ref).is_file(), f"Missing reference {ref}")
+            self.assertIn(f"references/{ref}", skill_text)
 
 
 if __name__ == "__main__":

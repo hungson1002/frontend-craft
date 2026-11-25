@@ -62,7 +62,7 @@ For standalone HTML:
 python scripts/audit_frontend.py path/to/page --fail-on warning
 ```
 
-For rendered work, evaluate `scripts/viewport_probe.js` at the required widths. Unresolved overflow, unowned collisions, or clipped text are release failures. Intentional overlap must share a `data-overlap-owner` ancestor and still pass visual inspection.
+For rendered work, evaluate `scripts/viewport_probe.js` and `scripts/render_audit.js` at the required widths across light and dark presentations. Unresolved overflow, unowned collisions, contrast failures, or clipped text are release failures. Intentional overlap must share a `data-overlap-owner` ancestor and still pass visual inspection.
 
 Browser inspection covers relevant widths among 320, 390, 768, 1024, and 1440 pixels, keyboard flow, touch/pointer behavior, 200% zoom, reduced motion, wrapping, and real state transitions. Without browser evidence the result remains an incomplete draft.
 
@@ -71,10 +71,16 @@ Browser inspection covers relevant widths among 320, 390, 768, 1024, and 1440 pi
 ```text
 frontend-craft/
 |-- SKILL.md
+|-- references/
+|   |-- design-data.md
+|   |-- micro-craft.md
+|   |-- moves.md
+|   `-- slop-rules.md
 |-- agents/
 |   `-- openai.yaml
 |-- scripts/
 |   |-- audit_frontend.py
+|   |-- render_audit.js
 |   `-- viewport_probe.js
 |-- tests/
 |-- evals/
@@ -86,10 +92,9 @@ frontend-craft/
 
 ```bash
 python -m unittest discover -s tests -v
-python path/to/skill-creator/scripts/quick_validate.py .
 ```
 
-All runtime design guidance lives in the single `SKILL.md`. Tests and evals should measure observable behavior, preservation, accessibility, responsive geometry, visual craft, and task completion. They must not reward a particular visual genre.
+Core method lives in `SKILL.md` with selectively loaded companion tables in `references/`. Tests and evals measure observable behavior, preservation, accessibility, responsive geometry, tactile visual craft, and task completion without rewarding a fixed house style.
 
 ## License
 

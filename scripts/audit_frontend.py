@@ -43,6 +43,64 @@ class Finding:
     line: int | None = None
 
 
+# --- colour helpers (static CSS only) --------------------------------------
+
+
+def _parse_css_color(value: str) -> tuple[float, float, float] | None:
+    """Parse an opaque hex or rgb() colour. Translucent values return None."""
+    value = value.strip().lower()
+    match = re.fullmatch(r"#([0-9a-f]{3,8})", value)
+    if match:
+        digits = match.group(1)
+        if len(digits) in (3, 4):
+            if len(digits) == 4 and digits[3] != "f":
+                return None
+            digits = "".join(character * 2 for character in digits[:3])
+        elif len(digits) == 8:
+            if digits[6:] != "ff":
+                return None
+            digits = digits[:6]
+        elif len(digits) != 6:
+            return None
+        return (
+            int(digits[0:2], 16) / 255,
+            int(digits[2:4], 16) / 255,
+            int(digits[4:6], 16) / 255,
+        )
+
+    match = re.fullmatch(r"rgba?\(([^)]+)\)", value)
+    if match:
+        parts = [part for part in re.split(r"[\s,/]+", match.group(1).strip()) if part]
+        if len(parts) < 3:
+            return None
+        try:
+            alpha = float(parts[3]) if len(parts) > 3 else 1.0
+            if alpha < 1:
+                return None
+            channels = [float(part.rstrip("%")) for part in parts[:3]]
+        except ValueError:
+            return None
+        return tuple(min(255.0, channel) / 255 for channel in channels)  # type: ignore[return-value]
+
+    return None
+
+
+def _relative_luminance(rgb: tuple[float, float, float]) -> float:
+    def channel(value: float) -> float:
+        return value / 12.92 if value <= 0.03928 else ((value + 0.055) / 1.055) ** 2.4
+
+    red, green, blue = (channel(value) for value in rgb)
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+
+
+def _contrast_ratio(
+    first: tuple[float, float, float], second: tuple[float, float, float]
+) -> float:
+    a = _relative_luminance(first)
+    b = _relative_luminance(second)
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+
+
 class FrontendParser(HTMLParser):
     def __init__(self, file: Path) -> None:
         super().__init__(convert_charrefs=True)
@@ -278,6 +336,50 @@ class FrontendParser(HTMLParser):
                     "warning",
                     "large-min-width",
                     f"A {match.group(1)}px min-width may overflow narrow viewports; verify the rendered component.",
+                )
+
+        contrast_reported = 0
+        for selector, body in re.findall(r"([^{}@]+)\{([^{}]*)\}", css):
+            selector = " ".join(selector.split())
+            if not selector or "@" in selector:
+                continue
+            colour_match = re.search(r"(?:^|;)\s*color\s*:\s*([^;]+)", body)
+            background_match = re.search(r"(?:^|;)\s*background(?:-color)?\s*:\s*([^;]+)", body)
+            if not colour_match or not background_match:
+                continue
+            foreground = _parse_css_color(colour_match.group(1))
+            background = _parse_css_color(background_match.group(1))
+            if not foreground or not background:
+                continue
+            size_match = re.search(r"font-size\s*:\s*([\d.]+)px", body)
+            size = float(size_match.group(1)) if size_match else 16.0
+            weight_match = re.search(r"font-weight\s*:\s*(\d{3})", body)
+            weight = int(weight_match.group(1)) if weight_match else 400
+            large = size >= 24 or (size >= 18.66 and weight >= 700)
+            required = 3.0 if large else 4.5
+            measured = _contrast_ratio(foreground, background)
+            if measured + 0.01 < required and contrast_reported < 8:
+                contrast_reported += 1
+                self.add(
+                    "error",
+                    "low-contrast-pair",
+                    f"'{selector}' sets {colour_match.group(1).strip()} on "
+                    f"{background_match.group(1).strip()} = {measured:.2f}:1, needs {required:g}:1.",
+                )
+
+        for selector, body in re.findall(r"([^{}@]+)\{([^{}]*)\}", css):
+            selector = " ".join(selector.split())
+            if not selector or "@" in selector:
+                continue
+            size_match = re.search(r"font-size\s*:\s*([\d.]+)px", body)
+            if not size_match:
+                continue
+            size = float(size_match.group(1))
+            if size < 12:
+                self.add(
+                    "warning",
+                    "tiny-font-size",
+                    f"'{selector}' sets font-size {size:g}px; UI text below 12px is hard to read.",
                 )
 
         return self.findings
