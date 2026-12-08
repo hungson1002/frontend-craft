@@ -54,12 +54,19 @@ Supported modes are Create, Redesign, Review, and Polish. Backend-only work and 
 
 The skill never reverses this order to satisfy a trend.
 
-## Verification
+## Verification & Blueprint CLI
 
-For standalone HTML:
+Before authoring a new surface or redesign, resolve visual morphology, dials, stack guardrails, and detected local photography:
+
+```bash
+python scripts/design_blueprint.py "brief summary and domain keywords" --project-dir path/to/project
+```
+
+For standalone HTML or component source auditing:
 
 ```bash
 python scripts/audit_frontend.py path/to/page --fail-on warning
+python scripts/audit_frontend.py path/to/src --check-source --fail-on warning
 ```
 
 For rendered work, evaluate `scripts/viewport_probe.js` and `scripts/render_audit.js` at the required widths across light and dark presentations. Unresolved overflow, unowned collisions, contrast failures, or clipped text are release failures. Intentional overlap must share a `data-overlap-owner` ancestor and still pass visual inspection.
@@ -75,11 +82,13 @@ frontend-craft/
 |   |-- design-data.md
 |   |-- micro-craft.md
 |   |-- moves.md
-|   `-- slop-rules.md
+|   |-- slop-rules.md
+|   `-- stack-patterns.md
 |-- agents/
 |   `-- openai.yaml
 |-- scripts/
 |   |-- audit_frontend.py
+|   |-- design_blueprint.py
 |   |-- render_audit.js
 |   `-- viewport_probe.js
 |-- tests/

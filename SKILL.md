@@ -1,144 +1,155 @@
 ---
 name: frontend-craft
-description: Create, redesign, review, or polish frontend interfaces with brief-led creative direction, material depth, tactile micro-interactions, product correctness, responsive accessibility, and rendered visual QA. Use for web pages, brand experiences, product surfaces, dashboards, commerce, forms, portfolios, and design systems. Do not use for backend-only work or native interfaces with no web surface.
+description: Create, redesign, review, or polish frontend interfaces across every web archetype (editorial monographs, modern SaaS, operating consoles, craft commerce, kinetic exhibitions, civic portals) with morphology-adaptive art direction, photographic composition, framework mastery, tactile motion, accessibility, and rendered visual QA. Do not use for backend-only work or native interfaces with no web surface.
 ---
 
 # Frontend Craft
 
-Create interfaces that are visually magnetic, tactile, useful, and unmistakably particular to the current product. This skill has no house style. It must neither imitate another frontend skill's preset look nor retreat into a dry, flat engineering wireframe.
+Create interfaces that are visually magnetic, materially authentic, useful, and unmistakably native to the subject's world. This skill has **no house style** — not a preset template and never a disguised web-app/SaaS skin forced onto editorial, architectural, or cultural work.
 
-## Independence and selective loading
+## Independence, blueprint & selective loading
 
-This skill is method-driven, not descended from a visual preset. Do not load, imitate, or treat Anthropic's `frontend-design` skill as an art-direction authority, and never transplant another skill's palette, font habit, page skeleton, or demo copy into the output.
+This skill is method-driven and archetype-adaptive. Never transplant another skill's preset look, and never retreat into a generic wireframe or monotonous dark-grey dashboard wall.
 
-Load companion references selectively so context stays lean and sharp:
+Load companion tools and references selectively so context stays sharp:
 
-- **Create or Redesign:** read `references/design-data.md` (palettes with light/dark parity, Vietnamese-ready type pairings, optical scales, domain centerpieces, chart & motion values) and `references/micro-craft.md` (four-tier tonal surfaces, alpha borders, concentric radii, tactile press physics, interruptible transitions).
-- **Polish, Critique, or Targeted Refinement:** read `references/moves.md` (`polish`, `quieter`, `bolder`, `typeset`, `animate`, `distill`, `colorize`, `harden`, `clarify`, `adapt`, `onboard`).
-- **Pre-flight Anti-Slop Check:** consult `references/slop-rules.md` to eliminate statistical LLM tells before finalizing.
+- **Create or Redesign:**
+  1. When shell/python execution is permitted, run the dependency-free blueprint resolver first to lock visual morphology, dials, stack guardrails, and detected local assets:
+     ```bash
+     python <frontend-craft-directory>/scripts/design_blueprint.py "<brief summary and domain keywords>" --project-dir "<workspace>"
+     ```
+  2. Read `references/design-data.md` (6-archetype morphology matrix, palettes, Vietnamese-ready type pairings, dual-tempo motion values) and `references/micro-craft.md` (archetype boundaries, photographic art direction, magazine collages, quiet forms, tactile motion, code-native centerpieces).
+  3. For Next.js, React, Tailwind CSS v4, shadcn/ui, Framer Motion, Vue, Svelte, or Astro repos, also read `references/stack-patterns.md`.
+- **Polish, Critique, or Targeted Refinement:** read `references/moves.md` (`polish`, `editorialize`, `quieter`, `bolder`, `typeset`, `animate`, `distill`, `colorize`, `harden`, `clarify`, `adapt`, `onboard`).
+- **Pre-flight Anti-Slop Check:** consult `references/slop-rules.md` to catch statistical LLM tells without stripping authentic editorial craft.
 
 ## Modes and scope scaling
 
-- **Create:** explore, commit to a structural concept, and build a complete, resolved interface.
-- **Redesign:** inventory and preserve existing routes, workflows, fields, and copy contracts, then elevate structure and finish.
+- **Create:** lock register + visual morphology + dials, explore structural concepts, and build a complete, resolved interface.
+- **Redesign:** inventory and preserve existing routes, workflows, fields, and copy contracts, then elevate structure and visual finish.
 - **Review:** diagnose structural, visual, interaction, and accessibility defects without editing unless asked.
 - **Polish:** refine optical alignment, materiality, typography, or motion on an existing surface without expanding scope.
 
 Scale ceremony to the task:
-- **Multi-file repository create/redesign** (when writing auxiliary files is permitted): maintain `.frontend-craft/PRODUCT.md` and `.frontend-craft/DESIGN.md` as cross-session memory.
-- **Single-file deliverable (e.g., standalone `index.html`), constrained sandbox, or narrow component polish:** keep product and token decisions concise in working reasoning; do **not** emit extra markdown files when workspace rules restrict output files.
+- **Multi-file repository create/redesign** (when auxiliary docs are permitted): optionally keep `.frontend-craft/PRODUCT.md` and `.frontend-craft/DESIGN.md` for cross-session continuity.
+- **Single-file deliverable, constrained workspace, or strict root rules:** keep concept and token choices concise in working reasoning; do **not** emit extra markdown files when workspace rules keep the root clean.
 
-Proceed when the mode is clear. Ask at most one question only when a missing product or visual choice would materially change the architecture.
+Proceed when the mode is clear. Ask at most one question only when a missing product or visual decision would materially split the architecture.
 
-## Surface register
+## Surface register, visual morphology & three dials
 
-Classify the surface before deciding how expressive it should be:
+First classify the **Surface register** (`Persuade` | `Operate` | `Read` | `Experience`) — one primary register per route. Never apply landing-page theatrics to a dense operating table or sterile admin boxes to a luxury brand monograph.
 
-- **Persuade:** landing, campaign, launch, brand story, portfolio. Art direction, tonal materiality, and an interactive product centerpiece lead; claims still require credible proof and effortless conversion.
-- **Operate:** application, dashboard, commerce, configurator, form, admin. Task speed, state clarity, scanability, and tactile responsiveness outrank theatrical effects.
-- **Read:** documentation, editorial, archive, knowledge surface. Typographic voice, measure, rhythm, and effortless wayfinding lead.
-- **Experience:** interactive story, exhibition, creative tool. Spatial, procedural Canvas/WebGL, and kinetic choreography systems lead (see `references/micro-craft.md` §6) while orientation, fail-open scroll visibility, keyboard/semantic access, mobile usability, and reduced-motion parity remain intact.
+Second, lock **one Visual Morphology Archetype** (see `references/design-data.md` §1) and calibrate three dials (`VARIANCE`, `MOTION`, `DENSITY`, `1–10`) so **font roles, corner radii, button chrome, surface/form boundaries, spacing rhythm, and motion tempo transform completely** to fit the subject:
 
-Mixed surfaces pick one primary register per route. Never apply landing-page theatrics to a dense operating table or sterile admin boxes to a persuasive brand story.
+1. **`editorial-monograph`** *(luxury hospitality, architecture, galleries, fashion, fine dining, cultural monographs)*:
+   - **MAX 2 font families** (light/regular optical serif `300–500` Roman + Italic + humanist sans). **OMIT monospace completely** — set numerals, coordinates, and rates in serif or sans with `tabular-nums`.
+   - **`0px–2px` architectural corners (`rounded-none`)**; **ZERO `rounded-full` pills** in headers, hero CTAs, toggles, or forms. Over full-bleed hero photography, prefer a **whisper-light bottom hairline rail** with uppercase text links (`min-h-11` hit area without capsule bulk) + micro-arrow (`↘` / `→`) or an understated hairline-bordered ghost action rather than a heavy opaque block button fighting the photograph.
+   - **Borderless stone/paper canvas (`--shadow: none`)** separated by `1px` alpha hairlines (`border-t`/`border-b`) and generous whitespace (`py-28 sm:py-36 lg:py-44`, `max-w-[1440px]`). Concierge/inquiry forms sit directly on the open canvas with bottom-border-only transparent inputs (`border-b bg-transparent`) — **zero shadow-boxed form cards and zero noisy e-commerce cart calculators** unless checkout is explicitly requested.
+   - **Meditative motion (`600–950ms cubic-bezier(0.22, 1, 0.36, 1)`)** and optional whisper-subtle `2%–3%` fixed SVG `feTurbulence` mineral/paper grain.
+2. **`modern-saas`** *(B2B SaaS, AI platforms, devtools, fintech, productivity launches)*:
+   - Expressive geometric/grotesque display + UI sans + monospace **strictly for real code, CLI, JSON, hashes, and telemetry**.
+   - Concentric `8px–14px` radii, four-tier tonal depth, tactile `140–220ms` interruptible controls. **Do not default every SaaS brief to a gloomy dark-grey wall** — prefer crisp daylight stone/chalk OR high-contrast dual-surface pacing (light narrative chapters + one dramatic dark interactive product stage) unless dark-first is requested.
+   - Pair the interactive hero workspace with a **simultaneous multi-cell Bento/architecture proof & trust rail** (never hide all capabilities behind tabs).
+3. **`operating-console`** *(dashboards, admin, analytics, observability, trading, POS)*: compact `6px–8px` radii, dense `16–28px` rhythm, `tabular-nums` everywhere, instant `90–140ms` updates, direct SVG charts & sortable/filterable tables.
+4. **`tactile-commerce`** *(specialty retail, hardware, audio, roasteries, apparel, D2C)*: product specimen/photography owns `55%–65%` of first viewport, physical packaging cues, tactile swatches, transparent unit/shipping math.
+5. **`kinetic-exhibition`** *(creative studios, interactive stories, WebGL/Canvas showcases, flagship layout choreography, cultural events)*: bold display scale (`clamp(3rem, 7vw, 6.8rem)`), **native-scroll spatial layout choreography** (combining at least 3 distinct spatial mechanics: pinned `clip-path` portal expansion, vertical-to-horizontal exhibition corridor, FLIP `layoutId` morphing mosaic, sticky Z-depth card peel, or velocity-reactive kinetic ribbons — never 4 flat stacked 2-column sections!) + 60fps procedural Canvas/shader alternating with `96–160px` museum quiet space, `overflow-x: clip` sticky safety, and fail-open visibility.
+6. **`civic-trust`** *(healthcare, public sector, banking/legal portals, accessibility-critical)*: conventional `4px–8px` visible borders (`>= 3:1`), `7:1+` body contrast target, high-x-height native sans, focusable error summaries.
 
 ## Evidence order & brief fidelity
 
 Resolve every decision in this exact order:
 
 1. User requirements, explicit style/era requests, prohibitions, references, and workspace rules.
-2. Existing brand assets, tokens, content, workflows, and repository conventions.
+2. Existing brand assets, local photography, tokens, content, workflows, and repository conventions.
 3. Audience task, usage environment, script/language (e.g., Vietnamese diacritics), and familiarity needs.
 4. Relevant production references or established design systems.
 5. General frontend judgment.
 
-Never reverse this order to chase a trend. Words like *modern, premium, xịn, clean, bold, refined* set a craft bar, not a preset template.
+Run a **copy-free recognition test** before and after building: strip the logo and hero headline — do the morphology, spatial cadence, photography/artifact, tonal material, and controls still immediately announce this exact product?
 
-Before coding, separate the brief into:
-- **Non-negotiable identity:** product category, named era/culture/genre, required content, core workflows, brand tokens, and explicit constraints.
-- **Interpretive qualities:** warmth, prestige, calm, precision, energy — qualities with multiple valid structural expressions.
-- **Optional mechanisms:** libraries or embellishments permitted if they genuinely serve the task.
+## Creative engine — dual media doctrine
 
-Run a **copy-free recognition test** before and after building: if the brand name and hero headline disappeared, would the layout silhouette, interactive artifact, tonal material, and controls still reveal what kind of product this is? If it looks like a generic SaaS template with swapped nouns, redesign the structure.
+### 1A. When real photography or brand media is supplied
 
-## Creative engine
+Never treat photography as passive filler inside rigid boxes (see `references/micro-craft.md` §4):
+- **Visually inspect every local image before designing:** note natural aspect ratio, focal subject position (e.g., pavilion on right third -> anchor hero copy left), high-luminance mist/sky zones requiring localized directional scrims (`>= 4.5:1`), and dominant mineral/wood hues for `--surface` and `--accent`.
+- **Page-wide storyboard with ZERO back-to-back duplicates:** allocate every available photo across chapters upfront. Never repeat the exact same photograph in two consecutive sections, and never initialize an interactive gallery's default tab to the exact photo displayed immediately above it.
+- **Layered editorial diptychs & passe-partout collages:** on `editorial-monograph` and `tactile-commerce` pages, compose at least one counter-weighted spread where a secondary detail plate (`40%–48%` width) overlaps a primary plate (`sm:-mt-20` to `sm:-mt-28`) framed by an `8px–12px` `--surface` mat border on desktop (`sm+`), cleanly unstacking on mobile (`< 640px`), inside a shared `data-overlap-owner`.
+- **Unobstructed subjects & pure single-scene transitions:** place long narrative captions **below/outside** mid-page cinema plates. Crossfade cleanly from 100% Scene A to 100% Scene B (`AnimatePresence`) — **never muddy double-expose two different photographs via a partial-opacity range slider**. On `< 640px` mobile heroes, preserve the focal architectural subject cleanly (unobstructed top media stage feathering into the tonal bed OR responsive `object-position` above the bottom scrim — never a giant empty black void or text crushing the building).
 
-### 1. Ground in domain raw material & bespoke centerpieces
+### 1B. When no photography is supplied
 
-Identify what is genuinely specific to the subject: its core object, unit of work, transformation, sensory profile, dataset, ritual, or physical gesture.
+- **Never leave a bare text hero, never build fake empty `div` window chrome, and NEVER paste off-topic stock URLs** (e.g., random landscapes/animals on technical products).
+- Build **one domain-authentic, interactive code-native centerpiece** (`references/micro-craft.md` §7): an operable live workflow/DAG canvas, crisp SVG telemetry chart with hover scrubber, tactile configurator, or archival specimen sheet. On SaaS pages, follow with a simultaneous multi-facet capability showcase + ecosystem trust proof.
 
-When no real photographs are supplied, **never leave a bare text hero and never build fake SaaS window chrome out of empty `div`s**. Construct **one domain-authentic, interactive code-native centerpiece** (see `references/micro-craft.md` §5 and `references/design-data.md`): e.g., an operable SVG tasting/flavor instrument, a live brew/pricing/capacity configurator with real calculated outputs, a comparative telemetry canvas, or an archival specimen sheet with live filters.
+### 2. Explore structural concepts & originality gates
 
-### 2. Explore structural concepts, not surface skins
+Privately form 2–3 distinct structural concepts (varying first-viewport owner, density rhythm, and mobile recomposition) and commit to the strongest one with a one-sentence provenance anchor: *“This interface could only belong to this product because…”*.
 
-For visually important Create/Redesign work, privately form 2–3 distinct **structural concepts** differing in first-viewport owner, user manipulation model, density rhythm, and mobile recomposition — not merely font or color swaps. Commit to the strongest one.
+Audit against `references/slop-rules.md` — eliminate statistical AI reflexes (SaaS hype pills, 3 equal icon-top feature cards, purple/cyan neon halos, box-in-box nesting, mismatched pastel SaaS buttons on earth-toned architecture) while **preserving** genuine editorial craft (quiet chapter markers `Chương I — ...`, two-beat light Roman + Italic serif headlines, authentic site coordinates).
 
-Write a private one-sentence provenance anchor: *“This interface could only belong to this product because…”* anchored in a concrete object, data relationship, or interaction.
+## Materiality, typography, chrome & motion
 
-### 3. Originality & motif repetition gates
+Apply the archetype-calibrated engineering primitives in `references/micro-craft.md` and `references/stack-patterns.md`:
 
-Audit your chosen direction against statistical LLM defaults (`references/slop-rules.md`) and any prior examples in the repository:
-- Avoid unprompted reflex clusters: three equal icon-top feature cards, reflex marketing pills/eyebrows above every heading, purple/cyan gradients, glowing halos, nested box-in-box cards, fake metric walls (`99.9% / 10x / 50K+`), and default display faces (`Inter`, `Roboto`, `Geist`, `Fraunces`, `Plus Jakarta Sans`, `Space Grotesk`).
-- If the repository contains prior examples or `.frontend-craft/DESIGN.md`, differ on at least **three** observable axes (light/dark material, type category, accent role, boundary treatment, shape family, layout silhouette, centerpiece model, motion feel) unless brand continuity is requested.
-- Spend novelty deliberately: give each viewport **one clear visual owner** and surround peak density with quiet breathing room so hierarchy reads effortlessly at thumbnail scale.
-
-## Materiality, optical craft, and tactile motion ("Đẹp, Xịn, Mịn")
-
-Technical correctness without sensory craft feels unfinished. Apply the engineering primitives in `references/micro-craft.md`:
-
-- **Four-tier tonal depth & dual-theme parity:** Define semantic CSS custom properties (`--surface-sunken`, `--surface`, `--surface-raised`, `--surface-overlay`, `--ink`, `--ink-muted`, `--accent`, `--accent-ink`). Consumer-facing pages ship **both light and dark presentations** (respecting `prefers-color-scheme` plus an accessible theme toggle when appropriate) unless the brief locks one theme. Avoid pure `#000000` or `#FFFFFF`; tint neutrals `2%–4%` toward the material hue.
-- **Hairline alpha borders & physical elevation:** Use `color-mix(in oklab, var(--ink) 9%, transparent)` (light) / `13%` (dark) instead of opaque grey hexes. Pair raised surfaces with whisper-light layered shadows in light mode and stepped surface lightness + `inset 0 1px 0` specular top highlights in dark mode.
-- **Optical geometry & concentric radii:** Lock major vertical edges onto **2–3 shared alignment rails** per viewport. Enforce concentric nested border radii (`R_inner = max(0px, R_outer - padding)`) so inner frames never pinch corners. Match inline SVG icon stroke weights (`1.5px–1.75px`, round caps/joins) across the entire interface; never use emojis as UI icons.
-- **Typographic craft & Vietnamese diacritic safety:** Set a decisive scale (`>= 1.25x` steps), `text-wrap: balance` on headings, `text-wrap: pretty` on prose (`60–72ch`), and `font-variant-numeric: tabular-nums` on every price, counter, timestamp, slider readout, table column, and chart axis so dynamic updates never jitter horizontally. When rendering **Vietnamese**, serve fonts with verified Vietnamese subsets (`Be Vietnam Pro`, `Bricolage Grotesque`, `Newsreader`, `Literata`, `Sora`, `Archivo`, `IBM Plex Sans`) and set display heading `line-height: 1.16–1.24` so stacked tone marks (`ấ, ề, ổ, ữ, ậ`) never clip or collide.
-- **Tactile press & fluid state choreography:** Interactive buttons, pills, and cards respond within `110–150ms cubic-bezier(0.22, 1, 0.36, 1)` with subtle `:active` compression (`scale(0.985)` or `translateY(1px)`). Animate only compositor-safe properties (`transform`, `opacity`, `clip-path`) or CSS Grid `0fr -> 1fr` for disclosures — never `transition: all`. Filter, tab, sort, and chart updates must be **interruptible** (`180–240ms cubic-bezier(0.16, 1, 0.3, 1)`), updating dependent counts, charts, and summaries synchronously without locking clicks. Honor `prefers-reduced-motion` by removing spatial travel while keeping crisp `100ms` opacity/color state acknowledgment.
+- **Archetype-matched surfaces & themes:** Define semantic CSS custom properties (`--surface-sunken`, `--surface`, `--surface-raised`, `--surface-overlay`, `--ink`, `--ink-secondary`, `--ink-muted`, `--accent`, `--border-hairline`, `--border-strong`). Avoid pure `#000000` / `#FFFFFF`; tint neutrals `2%–4%` toward the material hue. Ship coherent light/dark (or dawn/twilight) parity when appropriate to the brief.
+- **Sculpted typography & Vietnamese script safety:** Set decisive hierarchy (`>= 1.25x` operating, `>= 1.333x` persuasive/editorial), `text-wrap: balance` on headings, `text-wrap: pretty` on prose (`60–72ch`), and `font-variant-numeric: tabular-nums` on every dynamic or aligned figure. For Vietnamese, load verified `vietnamese` subsets (`Cormorant Garamond` `300–500` normal + italic, `Newsreader`, `Literata`, `Bricolage Grotesque`, `Be Vietnam Pro`, `Sora`, `Archivo`, `IBM Plex Sans`), test display `line-height` (`1.08–1.20`) free of diacritic clash, and set `whitespace-nowrap` on short chapter prefixes (`Chương I`, `01 ·`) so narrow viewports never split them across two lines. On `editorial-monograph` pages, reserve colored or italic two-beat display emphasis for **at most 1–2 focal headings across the entire page** (typically the Hero `H1` or one pull-quote), keeping all remaining `H2`/`H3` headings in pure, serene monochrome `--ink` Roman.
+- **Visual Calm & Subtraction Law (Anti-Clutter):**
+  - **Strict viewport element budget:** Allow **max 1 primary focal gesture per spread** and **max 3 metadata points per item** formatted inline on one quiet middot line (`A · B · C`) rather than multi-column bordered mini-tables plus footnotes. If a chapter combines a manifesto AND a collage diptych, split them into two airy sequential spreads (`96–144px` apart) or keep the companion column static and sparse (`<= 4` short items) so negative space owns `35%–45%` of the frame.
+  - **Zero duplicate CTAs & zero micro-chrome clutter:** Never place two links pointing to the same destination inside one section; omit redundant `"Viewing 01 / 05"` status chrome, floating top-right intro blurbs opposite every `H2`, and unnecessary borders around `- / +` stepper buttons (use open inline controls along one single bottom hairline).
+  - **Clean mobile masthead (`<= 3` items below `640px`):** Display at most 2–3 visible controls on narrow mobile headers (Brand Wordmark left + Menu trigger and at most 1 compact icon toggle right); move secondary CTAs into the drawer and hero so the mobile top bar never feels cramped.
+- **Opaque scrolled sticky headers, overflow-proof code & mobile action reflow:**
+  - Any fixed/sticky header over hero imagery or scrolling text MUST switch at `scrollY > 32px` to `>= 84%–90%` background opacity + `backdrop-blur-md` + `1px` bottom hairline, paired with `scroll-padding-top` on `html`, so scrolled content never bleeds behind nav links.
+  - Wrap `<pre>`, `<code>`, JSON inspectors, and wide matrices inside `min-w-0` + `overflow-x-auto` so lines never clip silently at container edges.
+  - Below `480px`, stack multi-word CTA pairs full-width (`flex-col sm:flex-row`, `w-full sm:w-auto`) and keep tab bars in crisp `grid-cols-2 sm:grid-cols-4` or scrollable `whitespace-nowrap` rails.
+- **Morphology-calibrated motion, layout choreography & reduced-motion:** Animate only compositor-safe properties (`transform`, `opacity`, `clip-path`) or CSS Grid `0fr -> 1fr` — never `transition: all` / `transition-all`. Use meditative `600–950ms` dissolves on `editorial-monograph` and crisp interruptible `140–220ms` press/tab physics on `modern-saas`/`operating-console`. On flagship creative / `kinetic-exhibition` surfaces, break vertical-stack monotony using **native-scroll spatial choreography** (`position: sticky` tracks + `useScroll`/`useTransform` `clip-path` portal expansion, vertical-to-horizontal gallery corridors, `layoutId` FLIP mosaic morphing, sticky Z-depth card peels — see `references/micro-craft.md` §8 & `references/stack-patterns.md` §3). **Sticky-Scroll CSS Law:** set `overflow-x: clip` (NEVER `overflow-x: hidden`) on `html`/`body` and ancestors of sticky scroll tracks so `position: sticky` never breaks, and never hijack native wheel events with `preventDefault()`. Honor `prefers-reduced-motion` by unpinning tall tracks cleanly while keeping crisp `100ms` state acknowledgment.
 
 ## Workflow
 
-1. **Read & Inventory:** identify register, audience, task, script/locale, stack, and constraints. On redesigns, inventory routes, anchor IDs, field names/order, labels, analytics hooks, and states that must survive untouched.
-2. **Concept & Systemize:** choose the structural concept, centerpiece interaction, semantic theme tokens (light & dark), script-safe type scale, and spacing rhythm (`references/design-data.md`).
-3. **Prototype Truthfully:** build semantic HTML and a single coherent state model first (**input -> state -> dependent views/charts/totals -> feedback -> recovery**). Every visible filter, search, tab, sort, stepper, configurator, copy/download button, or form must genuinely work.
-4. **Craft & Harden:** apply four focused passes — **Shape** (silhouette, visual owner, alignment rails) -> **Critique** (slop check, copy clarity, subtraction of competing gimmicks) -> **Harden** (`320px`, `200%` zoom, empty/error/boundary states, `inert` on hidden overlays, keyboard focus flow, Vietnamese/long-copy wrapping) -> **Polish** (`references/micro-craft.md` optical radii, alpha borders, tabular numerals, tactile `:active` & smooth transitions).
-5. **Verify in Render:** run deterministic static and browser probes; fix defects in priority order (broken behavior/a11y -> overflow/collision/contrast -> hierarchy -> micro-polish).
+1. **Read, Detect & Inspect:** run `scripts/design_blueprint.py` (when available), detect stack/packages from `package.json`, visually inspect any local photography, and lock Register + Morphology Archetype + 3 Dials.
+2. **Systemize & Storyboard:** define semantic theme tokens, script-safe font pairings (no mono on `editorial-monograph`), photo storyboard (zero adjacent reuse), and section silhouette rhythm.
+3. **Prototype Truthfully:** build semantic HTML/modular components with coherent state (**input -> state -> dependent views -> feedback -> recovery**) matching the surface's form/interaction tone (quiet concierge letter vs. live SaaS configurator).
+4. **Craft & Harden:** run four focused passes — **Shape** (silhouette, visual owner, collage/rails) -> **Critique** (`references/slop-rules.md`, subtract competing chrome) -> **Harden** (`320px`, `390px`, `768px`, `1440px`, `200%` zoom, opaque sticky scroll, `min-w-0` code overflow, `inert` on modals, keyboard flow, Vietnamese wrapping) -> **Polish** (`references/micro-craft.md`).
+5. **Verify in Render:** run static audits and browser probes; fix defects in priority order (broken behavior/a11y -> overflow/bleed/clipping/contrast -> hierarchy -> micro-polish).
 
 ## Geometry and overlap contract
 
-Before styling layered, sticky, absolute, transformed, or animated regions, verify spatial bounds across **initial, active/expanded, densest selection, empty/error, `320px`, and `200%` zoom** states:
+- **Authored editorial overlap is welcomed** (e.g., passe-partout inset photograph overlapping a primary spread on `sm+` with `8px–12px` surface mat border, cleanly unstacked on `< 640px`) when wrapped in one shared `data-overlap-owner` ancestor with deterministic stacking, zero obscured essential text/controls/focus rings, and clean reduced-motion behavior. Never add `data-probe-ignore-collision` to silence a real bug.
+- Every flex/grid ancestor of wide content requires `min-width: 0`.
+- Keep closed drawers, modals, and inactive panels `hidden` or `inert`; when a modal/drawer opens, set `inert` on `<main>`, trap `Tab`, and restore focus on `Escape`. Never interpolate untrusted input into `innerHTML`.
 
-- Keep geometry scaffolding invisible: do not turn internal grid plans into gratuitous crosshairs, mono coordinates, or connector lines unless the product itself is a spatial/node instrument.
-- Two elements may overlap only under an explicit contract: one shared owning container marked with `data-overlap-owner`, deterministic stacking order, zero obscured essential text/controls/focus rings, and a clean narrow-screen + reduced-motion layout. Never add `data-probe-ignore-collision` to silence a defect.
-- Every flex/grid ancestor of wide content needs `min-width: 0`; wide tables or matrices need an intentional mobile priority, disclosure, or contained-scroll pattern without horizontal document overflow.
-- Keep closed drawers, modals, and inactive tab panels `hidden` or `inert` so focus never escapes into invisible DOM; conversely, when a modal or slide-over drawer opens, set `inert` on `<main>` (and trap `Tab` / restore focus on `Escape`) so keyboard focus stays inside the active layer. Never interpolate untrusted input into `innerHTML`.
+## Named moves (targeted iteration)
 
-## Named moves (for targeted iteration)
-
-When steering or refining a specific region rather than building from scratch, apply one named move per pass from `references/moves.md` (`polish`, `quieter`, `bolder`, `typeset`, `animate`, `distill`, `colorize`, `harden`, `clarify`, `adapt`, `onboard`) with a stated target and measurable exit criterion.
+When refining a specific region, apply one named move per pass from `references/moves.md` (`polish`, `editorialize`, `quieter`, `bolder`, `typeset`, `animate`, `distill`, `colorize`, `harden`, `clarify`, `adapt`, `onboard`) with a stated target and measurable exit criterion.
 
 ## Deterministic gates
 
-When shell/python execution is permitted, run the dependency-free static audit:
+When shell/python execution is permitted, run the dependency-free static audit (on built HTML or with `--check-source` on `.tsx`/`.jsx`/`.vue`/`.svelte`/`.css` component trees):
 
 ```bash
 python <frontend-craft-directory>/scripts/audit_frontend.py <file-or-directory> --fail-on warning
+python <frontend-craft-directory>/scripts/audit_frontend.py <src-directory> --check-source --fail-on warning
 ```
 
-When browser evaluation is available, evaluate both `scripts/viewport_probe.js` and `scripts/render_audit.js` at inspected widths (`320`, `390`, `768`, `1024`, `1440` CSS px as applicable) across both light and dark themes:
-
-- `viewport_probe.js`: require `0` unresolved `overflowingElements`, `unownedCollisionSuspects`, and `clippedTextSuspects`; resolve container misalignments and tiny SVG labels.
-- `render_audit.js`: require `contrastSuspects: 0` (body `>= 4.5:1`, large `>= 3:1` against resolved blended backgrounds), `undersizedTargets: 0` (`< 24px`), `headingIssues: 0` (single visible `h1`, no skipped levels), and `textOverflowSuspects: 0`. Justify or fix any `tapTargetSuspects` below `44px`.
+When browser evaluation is available, run `scripts/viewport_probe.js` and `scripts/render_audit.js` across inspected widths (`320`, `390`, `768`, `1024`, `1440` CSS px) and themes:
+- `viewport_probe.js`: require `0` unresolved `overflowingElements`, `unownedCollisionSuspects`, `clippedTextSuspects`, and `hiddenContentSuspects`.
+- `render_audit.js`: require `contrastSuspects: 0`, `undersizedTargets: 0` (`< 24px`), `headingIssues: 0`, and `textOverflowSuspects: 0` (including `<pre>`/`<code>` blocks).
 
 ### Countable pre-flight
 
-Verify on the built surface before delivery:
-
 | Check | Requirement |
 | --- | --- |
-| Hero text elements | Max 4 (headline, subtext, CTA/control group, optional semantic metadata) |
-| Unprompted marketing eyebrows / pills | `0` (allowed only when brief-mandated or encoding real data metadata) |
-| Three-equal-card feature rows as page skeleton | `0` |
-| Type hierarchy steps | `>= 1.25x` scale ratio; `tabular-nums` on dynamic/aligned figures |
+| Morphology fidelity | `editorial-monograph` ships `0` mono fonts, `0` `rounded-full` pills, and `0` shadow-boxed form cards |
+| Generic SaaS hype pill badges (`✨ AI-POWERED` / `BETA`) | `0` (quiet typographic chapter/folio eyebrows like `Chương I — ...` welcome on editorial pages with `whitespace-nowrap`) |
+| Back-to-back duplicate photos or muddy 2-photo opacity sliders | `0` (never repeat the same photo in adjacent sections or default gallery tab) |
+| Sticky header scroll bleed or clipped `<pre>`/`<code>`/JSON | `0` (`>= 84%` frosted scrolled header + `min-w-0` + `overflow-x-auto`) |
+| Three-equal-card icon feature rows as page skeleton | `0` |
 | Distinct section layout silhouettes | At least 3 across 5+ sections; max 2 identical silhouettes back-to-back |
-| Decorative purple/neon glows, gradient text, side-stripes | `0` unless explicitly owned by the brand brief |
-| Em/en dashes in visible copy | `0` in headlines/controls; `< 1` per 500 chars in body |
-| Dead or purely cosmetic interactive controls | `0` (every control updates real state and dependent views) |
-| Document horizontal overflow or clipped text at `320px` | `0` |
+| Heading italic/color split repetition | Max 2 focal headings per page (keep remaining `H2`/`H3` monochrome Roman) |
+| Mobile masthead items (`< 640px`) & duplicate CTAs | Max 3 visible mobile header items; `0` duplicate CTAs within one section |
+| LLM em-dash sentence chains | `<= 1` em-dash per paragraph (en-dashes allowed for numeric/time ranges) |
+| Dead controls or `transition: all` / `transition-all` | `0` |
+| Document horizontal overflow or clipped text at `320px` / `390px` | `0` |
 
-Report only checks, viewports, themes, and interaction paths actually exercised. If browser rendering is unavailable in the current environment, state that honestly rather than claiming visual verification from source alone.
+Report only checks, viewports, themes, and interaction paths actually exercised.

@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from audit_frontend import audit_file, iter_html_files  # noqa: E402
+from audit_frontend import audit_file, audit_source_file, iter_html_files  # noqa: E402
 
 
 def write_fixture(directory: Path, name: str, content: str) -> Path:
@@ -160,11 +160,48 @@ class AuditFrontendTests(unittest.TestCase):
             process = subprocess.run([node, "--check", str(probe)], capture_output=True, text=True)
             self.assertEqual(0, process.returncode, process.stderr)
 
+    def test_accepts_11px_tracked_uppercase_eyebrow(self) -> None:
+        html = """<!doctype html>
+<html lang="vi">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; }</style>
+</head>
+<body><main><h1>Lam Sơn</h1><p class="eyebrow">Chương I</p></main></body>
+</html>"""
+        with tempfile.TemporaryDirectory() as raw:
+            findings = audit_file(write_fixture(Path(raw), "eyebrow.html", html))
+        self.assertNotIn("tiny-font-size", {item.code for item in findings})
+
+    def test_check_source_reports_tsx_defects(self) -> None:
+        tsx = """export function Hero() {
+  return (
+    <section className="w-screen transition-all">
+      <img src="https://picsum.photos/800/600" />
+    </section>
+  );
+}
+"""
+        with tempfile.TemporaryDirectory() as raw:
+            src = write_fixture(Path(raw), "Hero.tsx", tsx)
+            findings = audit_source_file(src)
+        codes = {item.code for item in findings}
+        self.assertTrue(
+            {
+                "transition-all",
+                "viewport-width-overflow",
+                "placeholder-external-media",
+                "missing-image-alt",
+            }.issubset(codes)
+        )
+
     def test_skill_references_exist(self) -> None:
         skill_text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-        for ref in ("design-data.md", "micro-craft.md", "moves.md", "slop-rules.md"):
+        for ref in ("design-data.md", "micro-craft.md", "moves.md", "slop-rules.md", "stack-patterns.md"):
             self.assertTrue((ROOT / "references" / ref).is_file(), f"Missing reference {ref}")
             self.assertIn(f"references/{ref}", skill_text)
+        self.assertTrue((ROOT / "scripts" / "design_blueprint.py").is_file())
+        self.assertIn("scripts/design_blueprint.py", skill_text)
 
 
 if __name__ == "__main__":

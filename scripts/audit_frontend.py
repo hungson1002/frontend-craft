@@ -30,8 +30,11 @@ EXCLUDED_DIRS = {
     "coverage",
     "dist",
     "node_modules",
+    "out",
     "vendor",
 }
+
+SOURCE_EXTENSIONS = {".tsx", ".jsx", ".vue", ".svelte", ".astro", ".css"}
 
 
 @dataclass
@@ -375,7 +378,11 @@ class FrontendParser(HTMLParser):
             if not size_match:
                 continue
             size = float(size_match.group(1))
-            if size < 12:
+            is_tracked_uppercase = bool(
+                re.search(r"text-transform\s*:\s*uppercase\b", body, re.IGNORECASE)
+                and re.search(r"letter-spacing\s*:\s*[^;]+", body, re.IGNORECASE)
+            )
+            if size < 10.5 or (size < 12 and not is_tracked_uppercase):
                 self.add(
                     "warning",
                     "tiny-font-size",
@@ -461,19 +468,102 @@ def print_text(files: list[Path], findings: list[Finding]) -> None:
     )
 
 
+def iter_source_files(paths: Iterable[str]) -> list[Path]:
+    files: set[Path] = set()
+    for raw in paths:
+        path = Path(raw).expanduser().resolve()
+        if path.is_file() and path.suffix.lower() in SOURCE_EXTENSIONS:
+            files.add(path)
+        elif path.is_dir():
+            for candidate in path.rglob("*"):
+                if any(part in EXCLUDED_DIRS for part in candidate.parts):
+                    continue
+                if candidate.is_file() and candidate.suffix.lower() in SOURCE_EXTENSIONS:
+                    files.add(candidate.resolve())
+    return sorted(files)
+
+
+def audit_source_file(path: Path) -> list[Finding]:
+    try:
+        content = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        return [Finding(str(path), "error", "file-read-error", str(exc))]
+
+    findings: list[Finding] = []
+    suffix = path.suffix.lower()
+
+    for line_no, line in enumerate(content.splitlines(), start=1):
+        if re.search(r"\btransition-all\b|\btransition\s*:\s*all\b", line):
+            findings.append(
+                Finding(
+                    str(path),
+                    "warning",
+                    "transition-all",
+                    "transition-all / transition: all can animate unintended properties.",
+                    line_no,
+                )
+            )
+        if re.search(r"\bw-screen\b|\bwidth\s*:\s*100vw\b", line):
+            findings.append(
+                Finding(
+                    str(path),
+                    "warning",
+                    "viewport-width-overflow",
+                    "w-screen / width: 100vw can create horizontal overflow.",
+                    line_no,
+                )
+            )
+        if re.search(r"(picsum\.photos|source\.unsplash\.com|placehold\.co)", line, re.IGNORECASE):
+            findings.append(
+                Finding(
+                    str(path),
+                    "warning",
+                    "placeholder-external-media",
+                    "External placeholder stock URL found; prefer real project media or code-native visuals.",
+                    line_no,
+                )
+            )
+
+    if suffix in {".tsx", ".jsx", ".vue", ".svelte", ".astro"}:
+        for match in re.finditer(r"<img\b([^>]*)>", content, re.DOTALL):
+            attrs = match.group(1)
+            if not re.search(r"\balt\s*=", attrs):
+                line_no = content.count("\n", 0, match.start()) + 1
+                findings.append(
+                    Finding(
+                        str(path),
+                        "error",
+                        "missing-image-alt",
+                        "<img> element is missing an alt attribute.",
+                        line_no,
+                    )
+                )
+
+    return findings
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Static frontend audit for HTML files.")
-    parser.add_argument("paths", nargs="+", help="HTML files or directories to scan")
+    parser = argparse.ArgumentParser(description="Static frontend audit for HTML and component source files.")
+    parser.add_argument("paths", nargs="+", help="HTML/source files or directories to scan")
     parser.add_argument("--format", choices=("text", "json"), default="text")
     parser.add_argument("--fail-on", choices=("error", "warning", "never"), default="error")
+    parser.add_argument(
+        "--check-source",
+        action="store_true",
+        help="Also scan .tsx/.jsx/.vue/.svelte/.astro/.css source files for deterministic defects",
+    )
     args = parser.parse_args()
 
-    files = iter_html_files(args.paths)
+    html_files = iter_html_files(args.paths)
+    source_files = iter_source_files(args.paths) if args.check_source else []
+    files = sorted(set(html_files) | set(source_files))
     if not files:
-        print("No HTML files found.", file=sys.stderr)
+        msg = "No HTML or source files found." if args.check_source else "No HTML files found."
+        print(msg, file=sys.stderr)
         return 2
 
-    findings = [finding for file in files for finding in audit_file(file)]
+    findings = [finding for file in html_files for finding in audit_file(file)]
+    findings.extend(finding for file in source_files for finding in audit_source_file(file))
     counts = Counter(item.severity for item in findings)
 
     if args.format == "json":

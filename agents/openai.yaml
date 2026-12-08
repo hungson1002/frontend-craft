@@ -1,7 +1,7 @@
 interface:
   display_name: "Frontend Craft"
-  short_description: "Evidence-led frontend implementation and rendered QA"
-  default_prompt: "Use $frontend-craft to build and validate this interface from the current brief, brand evidence, user tasks, and repository constraints."
+  short_description: "Morphology-adaptive frontend craft, stack mastery, and rendered QA"
+  default_prompt: "Use $frontend-craft to lock the visual morphology, photographic or code-native direction, stack guardrails, and rendered QA for this interface from the current brief and repository constraints."
 
 policy:
   allow_implicit_invocation: true

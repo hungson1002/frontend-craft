@@ -205,11 +205,18 @@
 
   const tinyTextSuspects = [];
   const textOverflowSuspects = [];
+  const flaggedOverflow = new Set();
 
   for (const element of textOwners) {
     const style = getComputedStyle(element);
     const fontSize = Number.parseFloat(style.fontSize) || 16;
-    if (fontSize < 12) {
+    const letterSpacingPx = Number.parseFloat(style.letterSpacing) || 0;
+    const isTrackedEditorialEyebrow =
+      fontSize >= 10.5 &&
+      style.textTransform === "uppercase" &&
+      letterSpacingPx >= 1 &&
+      (element.textContent || "").trim().length <= 48;
+    if (fontSize < 12 && !isTrackedEditorialEyebrow) {
       tinyTextSuspects.push({ ...describe(element), fontSize: Math.round(fontSize * 10) / 10 });
     }
     const overflowX = style.overflowX;
@@ -217,6 +224,7 @@
       const box = element.getBoundingClientRect();
       const visuallyHidden = box.width < 8 || box.height < 8;
       if (!visuallyHidden && element.scrollWidth - element.clientWidth > 1 && element.clientWidth > 0) {
+        flaggedOverflow.add(element);
         textOverflowSuspects.push({
           ...describe(element),
           hiddenPixels: element.scrollWidth - element.clientWidth,
@@ -225,10 +233,27 @@
     }
   }
 
+  for (const element of document.querySelectorAll("pre, code")) {
+    if (flaggedOverflow.has(element) || !isVisible(element) || isHiddenFromUsers(element)) continue;
+    const style = getComputedStyle(element);
+    const overflowX = style.overflowX;
+    if (
+      (overflowX === "hidden" || overflowX === "clip") &&
+      element.clientWidth > 0 &&
+      element.scrollWidth - element.clientWidth > 2
+    ) {
+      flaggedOverflow.add(element);
+      textOverflowSuspects.push({
+        ...describe(element),
+        hiddenPixels: element.scrollWidth - element.clientWidth,
+      });
+    }
+  }
+
   /* ---- 5. Copy, type, and optical micro-craft notes (advisory) ---------- */
 
   const bodyText = document.body ? document.body.innerText || "" : "";
-  const emDashCount = (bodyText.match(/[\u2014\u2013]/g) || []).length;
+  const emDashCount = (bodyText.match(/\u2014/g) || []).length;
 
   const overusedFaces = [
     "inter",
@@ -271,8 +296,8 @@
   }
 
   const notes = [];
-  if (emDashCount >= 3) {
-    notes.push(`Em/en dash count in visible copy: ${emDashCount}. Prefer comma, colon, period.`);
+  if (emDashCount >= 8) {
+    notes.push(`Em-dash count in visible copy: ${emDashCount}. Trim repeated em-dash sentence chains.`);
   }
   if (overusedDisplayFace) {
     notes.push(

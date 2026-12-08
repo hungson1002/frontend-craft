@@ -1,101 +1,54 @@
 # Generated-interface tells
 
-Catalogue of what a model produces when it is running on statistical autopilot
-instead of deciding from the brief. Each entry says how it looks, why it reads
-as generated, and what to do instead.
+Catalogue of statistical LLM autopilot defects — paired with clear boundaries so we eliminate cheap AI slop **without** banning authentic editorial, architectural, or product craft.
 
-**Rule of provenance:** If the user's brief or existing brand system explicitly
-requests an element in its own words, honor the brief and execute it cleanly. If
-you reached for it unprompted to fill space or "look designed", it is an AI
-reflex — replace it with real product structure.
+**Rule of provenance:** If the brief, brand system, or archetype legitimately owns an element, execute it with restraint. If it appeared unprompted to decorate empty space or imitate a SaaS template, cut or redesign it.
 
-## Hero
+## Hero & navigation
 
-- **Reflex marketing pill / eyebrow above every heading** (`✨ NEXT-GEN PLATFORM`,
-  `WHY CHOOSE US`, tiny tracked uppercase with a glowing dot). A heading should
-  carry its own meaning. Only use a pre-heading label when the brief explicitly
-  requires it or when it encodes genuine variable metadata (e.g., an archival
-  catalog code, issue date, breadcrumb, or live status tied to state).
-- **Unprompted version badges** (`v2.0`, `BETA`, `INVITE ONLY`). Only a real
-  release/changelog brief earns these.
-- **Oversized full-sentence headline.** A 16-word sentence at `72px` swallows
-  the viewport and crowds out product evidence. Keep display type concise or use
-  `h1` scale (`36–52px`) with `text-wrap: balance`.
-- **Centred copy above a fake `div` dashboard mockup.** The single loudest AI
-  landing-page tell. Build a genuinely interactive domain artifact, show real
-  operable UI, or lead with typographic + data craft.
-- **Agency decoration strip across the hero bottom** (`BRAND · MOTION · SPATIAL`
-  or `LIS 14:23 · 18°C`) when unrelated to the product's actual function.
-- **Scroll cue** (`Scroll ↓`, mouse outline icon). Visitors know how pages scroll.
+- **Generic SaaS hype pill badges** (`✨ AI-POWERED`, `🚀 NEXT-GEN PLATFORM`, `WHY CHOOSE US` inside glowing rounded pills above every heading). Replace with direct headings — or, on `editorial-monograph` / narrative pages, use **quiet typographic chapter/folio rails** (`Chương I ——— Triết Lý Kiến Trúc`, `01 · Không Gian`) set in tracked uppercase humanist sans with `whitespace-nowrap` on short chapter prefixes.
+- **Transparent sticky headers colliding with scrolled content.** A fixed navbar with weak opacity over scrolling headings or mobile cards looks broken immediately. Transition to `>= 84%–90%` opaque frosted surface + `backdrop-blur-md` + `1px` bottom hairline once `scrollY > 32px`, paired with `scroll-padding-top`.
+- **Rounded SaaS pill chrome on architectural/luxury canvases.** Floating white `rounded-full` toggles and pill CTAs over quiet stone/timber photography scream commercial web app. Match control shape to the archetype (`0px` rectangles & hairline-underlined uppercase links on `editorial-monograph`).
+- **Fake unrelated agency coordinates** (`LIS 14:23 · 18°C` pasted onto a random B2B tool). Only include geographic coordinates, elevation, or archival metadata rails (`22°20'N · 103°50'E · 1.420m`) when genuinely grounded in the subject.
+- **Oversized full-sentence hero headline** swallowing the entire viewport above a fake `div` dashboard mockup. Keep display lines sculpted and concise; lead with real photography or an operable domain artifact.
+- **Dead mobile hero voids or crushed subjects.** Leaving a massive empty black box above a shrunk mobile photo — or burying the hero architecture under giant centered copy — breaks mobile poise.
 
-## Cards and structure
+## Photography & visual media
 
-- **Three equal cards (icon tile + heading + 2-line blurb) repeated down the
-  page.** Replace with an asymmetric split, an interactive selector/inspector, a
-  comparative matrix, or a narrative sequence with real proof.
-- **Rounded square icon badge stacked above every heading.** Reserve icons for
-  genuine wayfinding, status differentiation, or compact toolbars.
-- **Nested cards (box-in-box-in-box).** Separate content inside a container
-  using tonal background steps (`--surface-sunken`), whitespace, or subtle
-  hairline dividers rather than wrapping every group in another bordered card.
-- **Default bento grid with filler cells.** Use asymmetric multi-column grids
-  only when each cell's aspect ratio matches its actual content payload.
-- **Decorative section numbering** (`01 / 02 / 03`) on unordered topics. Number
-  items only when sequence matters (steps, chronology, ranked results).
-- **Unanchored metric strip** (`99.99%`, `10x Faster`, `50K+` in three big
-  columns). Tie metrics to real context, methodology, or interactive calculation.
+- **Off-topic stock photography** (e.g., grazing horses, random ocean waves, or generic coffee-shop portraits pasted onto a developer tool or AI orchestration card). Use supplied project photography or build domain-authentic code-native artifacts.
+- **Back-to-back duplicate photographs.** Repeating the exact same image in two consecutive sections (or opening an interactive explorer on the identical image displayed directly above it) reads as lazy assembly. Storyboard all unique photos upfront.
+- **Muddy 2-photo opacity double-exposure sliders.** Stacking two completely different architectural photographs via `<input type="range">` partial opacity creates a ghosted, murky blur. Switch scenes cleanly at `100%` opacity via discrete chapter crossfades (`AnimatePresence`).
+- **Burying mid-page photography under text boxes** or placing light text over bright mist/sky without a calibrated directional scrim. Put narrative essays below/beside cinema plates.
 
-## Colour and surface
+## Cards, forms & structure
 
-- **Purple-to-indigo-to-cyan gradients** or neon-on-pure-black when unrelated to
-  the brand.
-- **Flat uncalibrated beige** (`#F5F5DC`) or sterile pure `#FFFFFF` / `#000000`
-  with `#CCCCCC` borders. Use tinted four-tier semantic surfaces (`--surface-sunken`
-  through `--surface-overlay`) and alpha hairlines.
-- **Zero-offset coloured glow halos** (`box-shadow: 0 0 30px rgba(...)`) used as
-  generic button or card decoration.
-- **Gradient text** on headlines. Create focal power through scale, weight,
-  contrast, and composition.
-- **Thick coloured `border-left: 4px solid`** on cards (the classic LLM callout
-  box). Use subtle tonal fills, clean hairlines, or typographic hierarchy instead.
-- **Hairline border PLUS heavy dark drop shadow** on every card in a grid. Keep
-  elevation subtle and physically consistent across light and dark modes.
+- **Shadow-boxed form cards and cart calculators on luxury/editorial pages.** Wrapping a quiet resort inquiry in a drop-shadowed white box with live e-commerce total multiplication destroys monograph calm. Place concierge inquiries directly on the borderless canvas with hairline rules (`border-b bg-transparent`).
+- **Kitchen-sink section over-stuffing ("UI hơi loạn").** Cramming 10–14 micro-elements into one viewport (floating right blurb opposite every `H2` + interactive accordion + 2-photo collage + 2 captions + `"01 / 05"` counter + 3-column bordered spec grid + footnotes + duplicate CTA links + bordered `- / +` stepper boxes) creates instant visual fatigue even without pills or drop shadows. Cap each spread to **1 primary focal gesture**, **max 3 inline middot metadata points (`A · B · C`)**, **0 duplicate CTAs**, and `35%–45%` open canvas breathing room.
+- **Crowded 4-item mobile top bars (`< 640px`).** Squeezing brand mark + toggle box + CTA button + hamburger onto `390px` feels cramped. Cap `< 640px` header items at `2–3` (Brand + Menu, plus at most 1 compact icon toggle).
+- **Three equal icon-top feature cards repeated down the page.** Replace with asymmetric splits, simultaneous multi-cell Bento/architecture showcases, hairline material ledgers, or interactive inspectors.
+- **Nested box-in-box cards** and **monotonous gloomy all-dark grey walls** on SaaS briefs that never asked for a dark terminal look.
+- **Horizontally clipped `<pre>`, `<code>`, or JSON inspector panels.** Always combine `min-w-0` on flex/grid ancestors with `overflow-x-auto` (or clean wrapping).
+- **Cramped 2-line mobile button stubs & ragged `2 + 1` tab wraps.** Stack multi-word CTAs full-width below `480px` (`flex-col sm:flex-row`, `w-full sm:w-auto`).
 
-## Type
+## Colour & surface
 
-- **Unconsidered default display faces** (`Inter`, `Roboto`, `Geist`, `Fraunces`,
-  `Plus Jakarta Sans`, `Space Grotesk`). Choose a typeface with genuine affinity
-  for the subject and verified script support (especially Vietnamese diacritics).
-- **Single-word italic/coloured highlight inside every H1** (" Craft *timeless*
-  experiences "). Let the copy and composition speak without typographic tricks.
-- **Tiny uppercase labels (`9–10px`, `0.2em` tracking) spammed everywhere.**
-- **Proportional numerals on dynamic UI** causing layout horizontal jump when
-  numbers change — always set `font-variant-numeric: tabular-nums`.
-- **Emoji used as interface icons** (`🔥`, `🚀`, `⚡`, `✅`). Draw crisp, consistent
-  inline SVGs matching the stroke weight of the typography.
+- **Mismatched SaaS pastel accents on natural materials** (e.g., synthetic pastel mint `#7CB39E` buttons pasted onto dark basalt and warm cedar photography). Derive accents from the material world itself.
+- **Purple-to-indigo-to-cyan gradients**, zero-offset neon glow halos (`box-shadow: 0 0 30px ...`), rainbow gradient headlines, and thick `border-left: 4px solid` LLM callout boxes.
+- **Flat uncalibrated `#FFFFFF` / `#000000` with opaque `#CCCCCC` borders.** Use tinted semantic surfaces and alpha hairlines.
 
-## Copy
+## Typography & copy
 
-- **Em-dash overuse** (three or more `—` per viewport). Write direct sentences
-  with commas, colons, or periods.
-- **Empty AI buzzwords**: *streamline, elevate, empower, supercharge, seamless,
-  cutting-edge, next-generation, reimagined, unlock*.
-- **Aphoristic AI closers** ("Not just coffee. A ritual." / "Built for speed.
-  Designed for humans."). State concrete facts, origins, specs, or actions.
-- **Placeholder identities** (`Acme Corp`, `Jane Doe`, `Lorem ipsum`). Write
-  authentic, domain-accurate names, locations, prices, and records.
+- **Monospace font pollution on non-technical luxury/editorial pages.** Importing `IBM Plex Mono` / `JetBrains Mono` for resort coordinates, suite areas, or hospitality headings turns a monograph into a telemetry app. Reserve monospace strictly for genuine code, CLI, logs, hashes, and technical consoles.
+- **Cliché SaaS buzzword italics & formulaic 2-tone heading spam.** Avoid rainbow gradient words, buzzword italics (*"Supercharge your *seamless* workflow"*), AND repeating the exact same *"Line 1 Black Roman + Line 2 Colored Italic"* split on **every single `H2`** down an editorial page. Reserve two-beat light Roman + Italic emphasis for **at most 1–2 focal headings per page**, keeping all remaining section headings serene monochrome Roman.
+- **Unconsidered default display faces** (`Inter`, `Roboto`, `Space Grotesk`, `Fraunces`) without brief alignment; **proportional numerals** causing jitter on changing numbers (`tabular-nums` required); **emojis as UI icons** (`🔥`, `🚀`, `✅`).
+- **LLM copy tells:** excessive em-dash chains (`> 1` per paragraph), empty buzzwords (*streamline, elevate, empower, supercharge, seamless, cutting-edge, unlock*), aphoristic AI closers (*"Not just X. A ritual."*), and placeholder names (`Acme Corp`, `Jane Doe`).
 
-## Chrome and interaction
+## Chrome & interaction
 
-- **Dead controls** (filter pills, search inputs, period tabs, or theme toggles
-  that change active CSS class without updating the data, totals, or view).
-- **`transition: all 0.3s ease`** causing layout thrashing on resize or theme
-  switch.
-- **Custom cursor followers or scroll-hijacking** on task or reading surfaces.
+- **Dead controls** that toggle CSS classes without changing real data/views.
+- **`transition: all` / `transition-all`** causing layout thrashing on theme or resize changes.
+- **Scroll-hijacking or custom cursor followers** on reading/operating surfaces.
 
 ## The decisive test
 
-Strip the logo and the hero headline. Does the remaining layout silhouette,
-interactive centerpiece, tonal material, and data structure immediately reveal
-what specific product this is? If it could be swapped into a CRM, a law firm, or
-an AI wrapper by changing nouns, redesign the structure.
+Strip the logo and hero headline. Do the morphology, photo cadence or interactive centerpiece, tonal material, and control chrome still immediately identify this exact product? If changing nouns turns it into any generic template, redesign the structure.
